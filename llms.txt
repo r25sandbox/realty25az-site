@@ -16,7 +16,6 @@ Tenants pay rent to the owner directly. Vendors bill the owner directly. We do n
 - [About](https://www.realty25az.com/about/): Alik Levin, Designated Broker
 - [Service Area](https://www.realty25az.com/service-area/): North Scottsdale and nearby
 - [Agents](https://www.realty25az.com/agents/): Agent referral program
-- [Resources](https://www.realty25az.com/resources/): Guides, tools, and the housing signal
 - [Housing Signal](https://www.realty25az.com/resources/housing-signal/): Published project figures around North Scottsdale and nearby
 - [Cash Flow Calculator](https://www.realty25az.com/resources/cash-flow-calculator/)
 - [Equity Calculator](https://www.realty25az.com/resources/equity-calculator/)
