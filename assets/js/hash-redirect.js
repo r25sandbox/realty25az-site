@@ -3,9 +3,9 @@
     faq:'faq/',
     pricing:'pricing/',
     reviews:'reviews/',
-    calc:'tools/cash-flow-calculator/',
-    equitycalc:'tools/equity-calculator/',
-    comps:'tools/rental-comp/',
+    calc:'resources/cash-flow-calculator/',
+    equitycalc:'resources/equity-calculator/',
+    comps:'resources/rental-comp/',
     agents:'agents/',
     about:'about/'
   };
