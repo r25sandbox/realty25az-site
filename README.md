@@ -24,7 +24,7 @@ Planned public preview: `https://r25sandbox.github.io/realty25az-site/`
 5. `/about/`
 6. `/service-area/`
 7. `/agents/` referral program + diagram modal
-8. `/resources/` hub, including `/resources/housing-signal/`
+8. `/resources/housing-signal/` (Resources in the nav is a menu, not a page)
 9. `/resources/cash-flow-calculator/` (ric.js)
 10. `/resources/equity-calculator/` (eec.js)
 11. `/resources/rental-comp/` (copied RentalComp app + pricing)
