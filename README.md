@@ -24,10 +24,10 @@ Planned public preview: `https://r25sandbox.github.io/realty25az-site/`
 5. `/about/`
 6. `/service-area/`
 7. `/agents/` referral program + diagram modal
-8. `/tools/` hub
-9. `/tools/cash-flow-calculator/` (ric.js)
-10. `/tools/equity-calculator/` (eec.js)
-11. `/tools/rental-comp/` (copied RentalComp app + pricing)
+8. `/resources/` hub, including `/resources/housing-signal/`
+9. `/resources/cash-flow-calculator/` (ric.js)
+10. `/resources/equity-calculator/` (eec.js)
+11. `/resources/rental-comp/` (copied RentalComp app + pricing)
 12. `/guides/` hub. Each guide also has a companion `.md` next to its folder (see `docs/STYLE.md`).
 13. `/privacy/`
 14. `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt`
