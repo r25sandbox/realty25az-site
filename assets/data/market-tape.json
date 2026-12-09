@@ -1,18 +1,18 @@
 {
-  "week_of": "2026-12-02",
-  "week_label": "Week of Dec 2",
+  "week_of": "2026-12-09",
+  "week_label": "Week of Dec 9",
   "href": "https://www.linkedin.com/company/realty25az/posts/",
   "rate": {
     "label": "MND 30Y Fixed",
-    "value": "7.31%",
-    "prior": "7.33%",
-    "direction": "down",
-    "delta_pts": 0.02
+    "value": "7.35%",
+    "prior": "7.31%",
+    "direction": "up",
+    "delta_pts": 0.04
   },
   "areas": [
     {"label": "N. Scottsdale", "prefix": "N. ", "name": "Scottsdale", "lean": "B"},
     {"label": "Chandler", "name": "Chandler", "lean": "L"},
-    {"label": "Gilbert", "name": "Gilbert", "lean": "L"},
+    {"label": "Gilbert", "name": "Gilbert", "lean": "B"},
     {"label": "North Phoenix near TSMC", "prefix": "N. ", "name": "Phoenix near TSMC", "lean": "R"}
   ],
   "quotes": [
