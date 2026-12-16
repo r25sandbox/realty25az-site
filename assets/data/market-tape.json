@@ -1,13 +1,13 @@
 {
-  "week_of": "2026-12-09",
-  "week_label": "Week of Dec 9",
+  "week_of": "2026-12-16",
+  "week_label": "Week of Dec 16",
   "href": "https://www.linkedin.com/company/realty25az/posts/",
   "rate": {
     "label": "MND 30Y Fixed",
-    "value": "7.35%",
-    "prior": "7.31%",
-    "direction": "up",
-    "delta_pts": 0.04
+    "value": "7.25%",
+    "prior": "7.35%",
+    "direction": "down",
+    "delta_pts": 0.10
   },
   "areas": [
     {"label": "N. Scottsdale", "prefix": "N. ", "name": "Scottsdale", "lean": "B"},
