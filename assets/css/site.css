@@ -63,6 +63,7 @@ button.btn:focus-visible{outline:2px solid #0E0E10;outline-offset:3px}
 .hairline{height:2px;background:var(--hair)}
 .hero{padding:120px 0 88px}.hero .lead{margin-bottom:1.8em;max-width:560px}
 .hero-sub{font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.2;letter-spacing:-.025em;color:#2E2E33;margin:0 0 1.15em;max-width:16em}
+.hero-stack{font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:1.65rem;line-height:1.18;letter-spacing:-.025em;color:#191919;margin:0 0 .7em}
 .guide-share{margin:0 0 1.15em}
 .guide-share .note{margin:10px 0 0}
 .guide-share-status{margin:8px 0 0;font-weight:600;font-size:.95rem;color:var(--ink)}
