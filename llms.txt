@@ -20,6 +20,7 @@ Tenants pay rent to the owner directly. Vendors bill the owner directly. We do n
 - [Cash Flow Calculator](https://www.realty25az.com/resources/cash-flow-calculator/)
 - [Equity Calculator](https://www.realty25az.com/resources/equity-calculator/)
 - [RentalComp](https://www.realty25az.com/resources/rental-comp/): Rent comps tool
+- [AI Self-Assessment](https://www.realty25az.com/resources/ai-assessment/): Free operational AI self-assessment for real estate agents, brokers, and property managers
 - [Owner Guides](https://www.realty25az.com/guides/): Numbered guides for rental owners
 - [Find a tenant](https://www.realty25az.com/guides/find-a-tenant/): What it takes to find a tenant, from pricing through move in
 - [Self managing](https://www.realty25az.com/guides/self-managing/): Checklist before you fire your manager, and a fair comparison
