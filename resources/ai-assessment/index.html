@@ -48,22 +48,33 @@
 .aia #result.report-view,.aia #result.report-view *{border-radius:0;box-shadow:none}
 .aia .report-titlebar{background:#0D0E10;border-bottom:3px solid #C8A96E;border-radius:0;padding:16px 18px}
 .aia .report-titlebar h1{color:#fff;margin:0;font-size:clamp(1.5rem,4vw,2rem);font-weight:700;letter-spacing:-.03em;line-height:1.15}
-.aia .score-strip{display:flex;align-items:center;gap:12px;height:50px;background:#0D0E10;border-radius:0;padding:0 14px;box-sizing:border-box}
+.aia .score-strip{display:flex;flex-direction:column;align-items:stretch;gap:6px;height:auto;background:#0D0E10;border-radius:0;padding:8px 20px 9px;box-sizing:border-box}
+.aia .score-main{display:flex;align-items:center;gap:12px;min-width:0}
 .aia .score-line,.aia .score-line2{display:flex;align-items:center;gap:10px;min-width:0}
 .aia .score-line2{flex:1}
+.aia .score-reset-btn{display:inline-flex;align-items:center;gap:8px;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;letter-spacing:0;text-transform:none;line-height:1;cursor:pointer;min-height:0}
 .aia .score-num{color:#fff;font-weight:700;white-space:nowrap}
 .aia .score-num b{font-size:28px;font-weight:700;color:#fff;line-height:1}
 .aia .score-den{font-size:15px;color:#C8A96E;font-weight:700}
 .aia .score-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#CFD4D1;white-space:nowrap}
 .aia .score-div{width:1px;height:22px;background:#444;flex:none}
 .aia .score-level{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C8A96E;white-space:nowrap}
-.aia .score-bar{display:flex;gap:3px;flex:1;height:10px;min-width:48px;border-radius:0}
-.aia .score-bar i{display:block;height:10px;border-radius:0}
-.aia .score-counts{font-size:12px;color:#CFD4D1;white-space:nowrap}
+.aia .score-bar{display:flex;align-items:flex-end;gap:3px;flex:1;height:18px;min-width:108px;border-radius:0}
+.aia .score-bar-seg{display:block;flex:1 1 0;min-width:34px;width:auto;height:13px;min-height:13px;margin:0;padding:0;border:0;border-radius:0;cursor:pointer;appearance:none;-webkit-appearance:none;line-height:0;font-size:0}
+.aia .score-bar.is-filtered .score-bar-seg:not(.is-on){opacity:.28}
+.aia #result.report-view .score-bar-seg.is-on{height:18px;box-shadow:inset 0 -4px 0 #C8A96E}
+.aia .score-counts{display:flex;flex-wrap:wrap;align-items:center;gap:0;font-size:12px;color:#CFD4D1;white-space:nowrap}
+.aia .score-count-btn{margin:0;padding:0;border:0;background:transparent;color:#CFD4D1;font:inherit;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.2;cursor:pointer;min-height:0}
+.aia .score-count-btn.is-on{color:#fff;font-weight:700;border-bottom:2px solid #C8A96E}
+.aia .score-count-sep{padding:0 4px;color:#CFD4D1}
+.aia .score-hint-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
+.aia .score-hint-text,.aia .score-hint-idle{font-size:11px;color:#9AA3A0;letter-spacing:.04em;line-height:1.3}
+.aia .score-filter-chip{margin:0;padding:3px 7px;border:0;border-radius:0;background:#fff;color:#0D0E10;font:inherit;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:none;line-height:1.2;cursor:pointer;min-height:0}
+.aia .score-bar-seg:focus-visible,.aia .score-count-btn:focus-visible,.aia .score-reset-btn:focus-visible,.aia .score-filter-chip:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}
 .aia #result #summary{margin:0;padding:12px 16px;background:#F4F6F5;border-bottom:1px solid #DDD;color:#0D0E10}
 .aia .next-guides{margin:0;padding:12px 16px;background:#fff;border-bottom:1px solid #DDD;border-radius:0;color:#0D0E10}
 .aia .next-guides a{color:#0D0E10;font-weight:700}
-.aia #domainReport{padding:8px 0 0}
+.aia #domainReport{padding:8px 20px 0}
 .aia .report-domain{margin:18px 0 0;padding:0;border:0;background:transparent}
 .aia .report-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:0 0 8px}
 .aia .report-group-head h3{margin:0;font-size:15px;font-weight:700;color:#0D0E10;letter-spacing:-.02em}
@@ -84,15 +95,29 @@
 .aia .report-guide{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#0D0E10}
 .aia #result .report-actions button{border-radius:0;box-shadow:none}
 .aia #result .report-note,.aia #result .personal-report{margin-left:0;margin-right:0}
+.aia #result .report-note{padding-left:20px;padding-right:20px}
+.aia #result .personal-report{padding-left:20px;padding-right:20px}
+.aia #result .report-actions{padding-left:20px;padding-right:20px}
+.aia #result .copy-status{padding-left:20px;padding-right:20px}
 @media(max-width:720px){
-.aia .score-strip{flex-direction:column;align-items:stretch;height:auto;gap:6px;padding:8px 10px}
+.aia .score-strip{gap:6px;padding:8px 16px 9px}
+.aia .score-main{flex-direction:column;align-items:stretch;gap:6px}
 .aia .score-line{gap:8px}
 .aia .score-num b{font-size:22px}
 .aia .score-label{font-size:10px;letter-spacing:.08em}
 .aia .score-level{font-size:11px;letter-spacing:.04em}
 .aia .score-line2{flex-direction:column;align-items:stretch;gap:4px}
-.aia .score-bar{width:100%;flex:none}
+.aia .score-bar{width:100%;flex:none;min-width:0}
 .aia .score-counts{white-space:normal}
+.aia #domainReport{padding:8px 16px 0}
+.aia #result .report-note,.aia #result .personal-report,.aia #result .report-actions,.aia #result .copy-status{padding-left:16px;padding-right:16px}
+}
+@media print{
+.aia .score-reset-btn,.aia .score-count-btn{display:inline-flex!important}
+.aia .score-bar-seg{display:block!important;opacity:1!important;height:13px!important}
+.aia .score-hint-line{display:none!important}
+.aia #domainReport .report-domain[hidden]{display:block!important}
+.aia #domainReport .report-row[hidden]{display:block!important}
 }
 
 /* Segmented tap bars (radio groups) */
@@ -162,7 +187,7 @@
 <div id="domains"><details open id="domain0"><summary>Find Business<span id="count0">0 / 3</span></summary><div class="items"><div class="item"><span class="item-label" id="q0-label">Prospecting / Lead Generation<small style="display:block;font-weight:400;margin-top:3px">Find leads, qualify and follow up.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q0-label"><input type="radio" id="q0-na" name="q0" value="na"><label class="seg seg-na" for="q0-na"><span>N/A</span></label><input type="radio" id="q0-manual" name="q0" value="manual"><label class="seg seg-manual" for="q0-manual"><span>No AI</span></label><input type="radio" id="q0-partial" name="q0" value="partial"><label class="seg seg-partial" for="q0-partial"><span>Some AI</span></label><input type="radio" id="q0-live" name="q0" value="live"><label class="seg seg-live" for="q0-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q1-label">Web Presence<small style="display:block;font-weight:400;margin-top:3px">Maintain website and online profiles.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q1-label"><input type="radio" id="q1-na" name="q1" value="na"><label class="seg seg-na" for="q1-na"><span>N/A</span></label><input type="radio" id="q1-manual" name="q1" value="manual"><label class="seg seg-manual" for="q1-manual"><span>No AI</span></label><input type="radio" id="q1-partial" name="q1" value="partial"><label class="seg seg-partial" for="q1-partial"><span>Some AI</span></label><input type="radio" id="q1-live" name="q1" value="live"><label class="seg seg-live" for="q1-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q2-label">Marketing / Relationship Management<small style="display:block;font-weight:400;margin-top:3px">Sphere, campaigns and relationship follow-up.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q2-label"><input type="radio" id="q2-na" name="q2" value="na"><label class="seg seg-na" for="q2-na"><span>N/A</span></label><input type="radio" id="q2-manual" name="q2" value="manual"><label class="seg seg-manual" for="q2-manual"><span>No AI</span></label><input type="radio" id="q2-partial" name="q2" value="partial"><label class="seg seg-partial" for="q2-partial"><span>Some AI</span></label><input type="radio" id="q2-live" name="q2" value="live"><label class="seg seg-live" for="q2-live"><span>Routine</span></label></fieldset></div></div></details><details  id="domain1"><summary>Win Business<span id="count1">0 / 2</span></summary><div class="items"><div class="item"><span class="item-label" id="q3-label">Seller Representation<small style="display:block;font-weight:400;margin-top:3px">Prepare listings, CMAs and seller presentations.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q3-label"><input type="radio" id="q3-na" name="q3" value="na"><label class="seg seg-na" for="q3-na"><span>N/A</span></label><input type="radio" id="q3-manual" name="q3" value="manual"><label class="seg seg-manual" for="q3-manual"><span>No AI</span></label><input type="radio" id="q3-partial" name="q3" value="partial"><label class="seg seg-partial" for="q3-partial"><span>Some AI</span></label><input type="radio" id="q3-live" name="q3" value="live"><label class="seg seg-live" for="q3-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q4-label">Buyer Representation<small style="display:block;font-weight:400;margin-top:3px">Buyer criteria, research and offer preparation.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q4-label"><input type="radio" id="q4-na" name="q4" value="na"><label class="seg seg-na" for="q4-na"><span>N/A</span></label><input type="radio" id="q4-manual" name="q4" value="manual"><label class="seg seg-manual" for="q4-manual"><span>No AI</span></label><input type="radio" id="q4-partial" name="q4" value="partial"><label class="seg seg-partial" for="q4-partial"><span>Some AI</span></label><input type="radio" id="q4-live" name="q4" value="live"><label class="seg seg-live" for="q4-live"><span>Routine</span></label></fieldset></div></div></details><details  id="domain2"><summary>Serve Clients<span id="count2">0 / 2</span></summary><div class="items"><div class="item"><span class="item-label" id="q5-label">Client Communication / Operating Style<small style="display:block;font-weight:400;margin-top:3px">Adapt communication and service to clients.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q5-label"><input type="radio" id="q5-na" name="q5" value="na"><label class="seg seg-na" for="q5-na"><span>N/A</span></label><input type="radio" id="q5-manual" name="q5" value="manual"><label class="seg seg-manual" for="q5-manual"><span>No AI</span></label><input type="radio" id="q5-partial" name="q5" value="partial"><label class="seg seg-partial" for="q5-partial"><span>Some AI</span></label><input type="radio" id="q5-live" name="q5" value="live"><label class="seg seg-live" for="q5-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q6-label">Communication / Inbox<small style="display:block;font-weight:400;margin-top:3px">Triage messages and convert them into work.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q6-label"><input type="radio" id="q6-na" name="q6" value="na"><label class="seg seg-na" for="q6-na"><span>N/A</span></label><input type="radio" id="q6-manual" name="q6" value="manual"><label class="seg seg-manual" for="q6-manual"><span>No AI</span></label><input type="radio" id="q6-partial" name="q6" value="partial"><label class="seg seg-partial" for="q6-partial"><span>Some AI</span></label><input type="radio" id="q6-live" name="q6" value="live"><label class="seg seg-live" for="q6-live"><span>Routine</span></label></fieldset></div></div></details><details  id="domain3"><summary>Put Deals Together<span id="count3">0 / 3</span></summary><div class="items"><div class="item"><span class="item-label" id="q7-label">Transaction Management / Closing<small style="display:block;font-weight:400;margin-top:3px">Coordinate milestones, documents and deadlines.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q7-label"><input type="radio" id="q7-na" name="q7" value="na"><label class="seg seg-na" for="q7-na"><span>N/A</span></label><input type="radio" id="q7-manual" name="q7" value="manual"><label class="seg seg-manual" for="q7-manual"><span>No AI</span></label><input type="radio" id="q7-partial" name="q7" value="partial"><label class="seg seg-partial" for="q7-partial"><span>Some AI</span></label><input type="radio" id="q7-live" name="q7" value="live"><label class="seg seg-live" for="q7-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q8-label">Compliance / Guardrails<small style="display:block;font-weight:400;margin-top:3px">Monitor requirements and flag issues for professional review.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q8-label"><input type="radio" id="q8-na" name="q8" value="na"><label class="seg seg-na" for="q8-na"><span>N/A</span></label><input type="radio" id="q8-manual" name="q8" value="manual"><label class="seg seg-manual" for="q8-manual"><span>No AI</span></label><input type="radio" id="q8-partial" name="q8" value="partial"><label class="seg seg-partial" for="q8-partial"><span>Some AI</span></label><input type="radio" id="q8-live" name="q8" value="live"><label class="seg seg-live" for="q8-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q9-label">Vendor / Quote Decisions<small style="display:block;font-weight:400;margin-top:3px">Compare quotes and coordinate vendor decisions.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q9-label"><input type="radio" id="q9-na" name="q9" value="na"><label class="seg seg-na" for="q9-na"><span>N/A</span></label><input type="radio" id="q9-manual" name="q9" value="manual"><label class="seg seg-manual" for="q9-manual"><span>No AI</span></label><input type="radio" id="q9-partial" name="q9" value="partial"><label class="seg seg-partial" for="q9-partial"><span>Some AI</span></label><input type="radio" id="q9-live" name="q9" value="live"><label class="seg seg-live" for="q9-live"><span>Routine</span></label></fieldset></div></div></details><details  id="domain4"><summary>Keep Clients<span id="count4">0 / 2</span></summary><div class="items"><div class="item"><span class="item-label" id="q10-label">Property Management<small style="display:block;font-weight:400;margin-top:3px">Rental workflows, maintenance and owner communication.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q10-label"><input type="radio" id="q10-na" name="q10" value="na"><label class="seg seg-na" for="q10-na"><span>N/A</span></label><input type="radio" id="q10-manual" name="q10" value="manual"><label class="seg seg-manual" for="q10-manual"><span>No AI</span></label><input type="radio" id="q10-partial" name="q10" value="partial"><label class="seg seg-partial" for="q10-partial"><span>Some AI</span></label><input type="radio" id="q10-live" name="q10" value="live"><label class="seg seg-live" for="q10-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q11-label">Billing and cycle close<small style="display:block;font-weight:400;margin-top:3px">Track invoices, recurring charges and reconciliation.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q11-label"><input type="radio" id="q11-na" name="q11" value="na"><label class="seg seg-na" for="q11-na"><span>N/A</span></label><input type="radio" id="q11-manual" name="q11" value="manual"><label class="seg seg-manual" for="q11-manual"><span>No AI</span></label><input type="radio" id="q11-partial" name="q11" value="partial"><label class="seg seg-partial" for="q11-partial"><span>Some AI</span></label><input type="radio" id="q11-live" name="q11" value="live"><label class="seg seg-live" for="q11-live"><span>Routine</span></label></fieldset></div></div></details><details  id="domain5"><summary>Run the Business<span id="count5">0 / 4</span></summary><div class="items"><div class="item"><span class="item-label" id="q12-label">Executive<small style="display:block;font-weight:400;margin-top:3px">Review performance, priorities and business decisions.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q12-label"><input type="radio" id="q12-na" name="q12" value="na"><label class="seg seg-na" for="q12-na"><span>N/A</span></label><input type="radio" id="q12-manual" name="q12" value="manual"><label class="seg seg-manual" for="q12-manual"><span>No AI</span></label><input type="radio" id="q12-partial" name="q12" value="partial"><label class="seg seg-partial" for="q12-partial"><span>Some AI</span></label><input type="radio" id="q12-live" name="q12" value="live"><label class="seg seg-live" for="q12-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q13-label">Board of Directors<small style="display:block;font-weight:400;margin-top:3px">Get structured advice and challenge your decisions, even as a solo operator.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q13-label"><input type="radio" id="q13-na" name="q13" value="na"><label class="seg seg-na" for="q13-na"><span>N/A</span></label><input type="radio" id="q13-manual" name="q13" value="manual"><label class="seg seg-manual" for="q13-manual"><span>No AI</span></label><input type="radio" id="q13-partial" name="q13" value="partial"><label class="seg seg-partial" for="q13-partial"><span>Some AI</span></label><input type="radio" id="q13-live" name="q13" value="live"><label class="seg seg-live" for="q13-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q14-label">Automation / Tool Choice<small style="display:block;font-weight:400;margin-top:3px">Choose tools and decide what should be deterministic versus AI-assisted.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q14-label"><input type="radio" id="q14-na" name="q14" value="na"><label class="seg seg-na" for="q14-na"><span>N/A</span></label><input type="radio" id="q14-manual" name="q14" value="manual"><label class="seg seg-manual" for="q14-manual"><span>No AI</span></label><input type="radio" id="q14-partial" name="q14" value="partial"><label class="seg seg-partial" for="q14-partial"><span>Some AI</span></label><input type="radio" id="q14-live" name="q14" value="live"><label class="seg seg-live" for="q14-live"><span>Routine</span></label></fieldset></div><div class="item"><span class="item-label" id="q15-label">AI Capacity / Cost Optimization<small style="display:block;font-weight:400;margin-top:3px">Manage model usage, costs and capacity.</small></span><fieldset class="seg-group" role="radiogroup" aria-labelledby="q15-label"><input type="radio" id="q15-na" name="q15" value="na"><label class="seg seg-na" for="q15-na"><span>N/A</span></label><input type="radio" id="q15-manual" name="q15" value="manual"><label class="seg seg-manual" for="q15-manual"><span>No AI</span></label><input type="radio" id="q15-partial" name="q15" value="partial"><label class="seg seg-partial" for="q15-partial"><span>Some AI</span></label><input type="radio" id="q15-live" name="q15" value="live"><label class="seg seg-live" for="q15-live"><span>Routine</span></label></fieldset></div></div></details></div><noscript><p class="notice">The interactive assessment needs JavaScript. Open in a full browser.</p></noscript>
 <section><h2>What did we miss?</h2><p class="muted">Optional</p><label for="missing">Other workflows you handle</label><textarea id="missing" placeholder="e.g., relocation coordination, vendor follow-up"></textarea><label for="bottleneck">Your biggest time drain or frustration</label><textarea id="bottleneck" placeholder="Describe the process, not a specific client."></textarea></section>
 <section id="revealPanel" class="reveal-panel" aria-labelledby="reveal-title"><h2 id="reveal-title">Your report</h2><p id="revealStatus" aria-live="polite">Answer all 16 areas to reveal your personalized AI maturity report.</p><button id="revealReport" type="button" disabled>Reveal my AI maturity report</button><button id="resetAssessment" type="button" class="secondary reset-link">Start over</button></section></div>
-<section id="result" class="report-view" hidden aria-labelledby="report-title"><div class="report-titlebar"><h1 id="report-title" tabindex="-1">Your AI maturity report</h1></div><div class="score-strip" id="scoreStrip"><div class="score-line"><span class="score-num"><b id="scoreLive">0</b> <span class="score-den">/ 16</span></span><span class="score-label">LIVE AREAS</span><span class="score-div" aria-hidden="true"></span><span class="score-level" id="scoreLevel">NOT STARTED</span></div><div class="score-line2"><div class="score-bar" id="scoreBar" aria-hidden="true"></div><span class="score-counts" id="scoreCounts"></span></div></div><p id="summary" aria-live="polite"></p><p id="nextGuides" class="next-guides"></p><div id="domainReport"></div><div id="personalReport"></div><p class="report-note">A gap means no AI is currently in use, not that AI should necessarily be introduced. This is a self-assessment, not a recommendation or compliance review.</p><div class="buttons report-actions">
+<section id="result" class="report-view" hidden aria-labelledby="report-title"><div class="report-titlebar"><h1 id="report-title" tabindex="-1">Your AI maturity report</h1></div><div class="score-strip" id="scoreStrip"><div class="score-main"><div class="score-line"><button type="button" class="score-reset-btn" id="scoreReset" aria-label="Show all areas" title="Show all areas"><span class="score-num"><b id="scoreLive">0</b> <span class="score-den">/ 16</span></span><span class="score-label">LIVE AREAS</span></button><span class="score-div" aria-hidden="true"></span><span class="score-level" id="scoreLevel">NOT STARTED</span></div><div class="score-line2"><div class="score-bar" id="scoreBar" role="group" aria-label="Filter report by status"></div><span class="score-counts" id="scoreCounts"></span></div></div><div class="score-hint-line"><span class="score-hint-text">CLICK A COLOR TO FILTER</span><span class="score-hint-right" id="scoreHintRight"><span class="score-hint-idle">Click again to reset</span></span></div></div><p id="summary" aria-live="polite"></p><p id="nextGuides" class="next-guides"></p><div id="domainReport"></div><div id="personalReport"></div><p class="report-note">A gap means no AI is currently in use, not that AI should necessarily be introduced. This is a self-assessment, not a recommendation or compliance review.</p><div class="buttons report-actions">
 <button id="editAnswers" type="button">Edit my answers</button>
 <button id="copySummary" type="button" class="secondary">Copy summary</button>
 <button id="printReport" type="button" class="secondary">Print / Save PDF</button>
@@ -257,20 +282,84 @@ function levelName(live){
  if(live>=1)return "STARTER LEVEL";
  return "NOT STARTED";
 }
+const FILTERS={live:{label:"Live",chip:"LIVE",color:"#2E7D4F"},partial:{label:"Partial",chip:"PARTIAL",color:"#D9A441"},manual:{label:"Gap",chip:"GAP",color:"#B42318"}};
+let reportFilter="";
+function filterTitle(status,count){return "Show only "+count+" "+FILTERS[status].label;}
 function renderScore(c){
  $("scoreLive").textContent=String(c.live);
  $("scoreLevel").textContent=levelName(c.live);
  const bar=$("scoreBar");bar.replaceChildren();
- [["live","#2E7D4F",c.live],["partial","#D9A441",c.partial],["manual","#B42318",c.manual]].forEach(function(seg){
-  if(!seg[2])return;
-  const bit=document.createElement("i");
-  bit.style.flex=String(seg[2]);
-  bit.style.background=seg[1];
+ bar.classList.toggle("is-filtered",!!reportFilter);
+ [["live",c.live],["partial",c.partial],["manual",c.manual]].forEach(function(seg){
+  if(!seg[1])return;
+  const status=seg[0],count=seg[1],meta=FILTERS[status];
+  const bit=document.createElement("button");
+  bit.type="button";
+  bit.className="score-bar-seg"+(reportFilter===status?" is-on":"");
+  bit.dataset.status=status;
+  bit.style.flex=String(count);
+  bit.style.background=meta.color;
+  bit.setAttribute("aria-label",filterTitle(status,count));
+  bit.title=filterTitle(status,count);
+  bit.setAttribute("aria-pressed",reportFilter===status?"true":"false");
   bar.append(bit);
  });
- let counts=c.live+" Live · "+c.partial+" Partial · "+c.manual+" Gap";
- if(c.na>0)counts+=" · "+c.na+" N/A";
- $("scoreCounts").textContent=counts;
+ const countsEl=$("scoreCounts");countsEl.replaceChildren();
+ [["live",c.live],["partial",c.partial],["manual",c.manual]].forEach(function(seg,i){
+  if(i){const sep=el("span","·","score-count-sep");sep.setAttribute("aria-hidden","true");countsEl.append(sep);}
+  const status=seg[0],count=seg[1],text=count+" "+FILTERS[status].label;
+  if(!count){countsEl.append(document.createTextNode(text));return;}
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.className="score-count-btn"+(reportFilter===status?" is-on":"");
+  btn.dataset.status=status;
+  btn.textContent=text;
+  btn.setAttribute("aria-label",filterTitle(status,count));
+  btn.title=filterTitle(status,count);
+  btn.setAttribute("aria-pressed",reportFilter===status?"true":"false");
+  countsEl.append(btn);
+ });
+ if(c.na>0){
+  const sep=el("span","·","score-count-sep");sep.setAttribute("aria-hidden","true");countsEl.append(sep);
+  countsEl.append(document.createTextNode(c.na+" N/A"));
+ }
+ syncFilterChip();
+}
+function syncFilterChip(){
+ const right=$("scoreHintRight");right.replaceChildren();
+ if(!reportFilter){right.append(el("span","Click again to reset","score-hint-idle"));return;}
+ const chip=document.createElement("button");
+ chip.type="button";
+ chip.className="score-filter-chip";
+ chip.id="scoreFilterChip";
+ chip.textContent="SHOWING: "+FILTERS[reportFilter].chip+"  x  SHOW ALL";
+ chip.setAttribute("aria-label","Show all areas");
+ chip.title="Show all areas";
+ right.append(chip);
+}
+function applyReportFilter(){
+ const report=$("domainReport");
+ report.querySelectorAll(".report-domain").forEach(function(block){
+  let shown=0;
+  block.querySelectorAll(".report-row").forEach(function(row){
+   const match=!reportFilter||row.classList.contains(reportFilter);
+   row.hidden=!match;
+   if(match)shown++;
+  });
+  block.hidden=shown===0;
+ });
+}
+function syncFilterUi(){
+ const c=summarize(state()).counts;
+ renderScore(c);
+ applyReportFilter();
+}
+function setReportFilter(status){
+ reportFilter=status||"";
+ syncFilterUi();
+}
+function toggleReportFilter(status){
+ setReportFilter(reportFilter===status?"":status);
 }
 function renderNextGuides(data,c,applicable){
  const box=$("nextGuides");box.replaceChildren();
@@ -331,6 +420,7 @@ function render(){
   }
   report.append(block);
  });
+ applyReportFilter();
  const personal=$("personalReport");personal.replaceChildren();
  const missing=$("missing").value.trim(),bottleneck=$("bottleneck").value.trim();
  if(missing||bottleneck){const block=el("div",undefined,"personal-report");if(bottleneck)block.append(el("h3","Your biggest bottleneck"),el("p",bottleneck));if(missing)block.append(el("h3","Other workflows you identified"),el("p",missing));personal.append(block);}
@@ -374,11 +464,25 @@ function update(){
 }
 function setView(show,move=true){
  reportVisible=!!show&&summarize(state()).answered===list.length;
+ reportFilter="";
  $("assessmentView").hidden=reportVisible;
  $("result").hidden=!reportVisible;
+ if(reportVisible)syncFilterUi();
  if(move){const heading=$(reportVisible?"report-title":"assessment-title");heading.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});}
 }
 $("revealReport").onclick=()=>{if(summarize(state()).answered===list.length){clearCelebration();setView(true);saveAssessment();}};
+$("scoreReset").onclick=()=>setReportFilter("");
+$("scoreBar").addEventListener("click",function(e){
+ const btn=e.target.closest(".score-bar-seg");
+ if(btn)toggleReportFilter(btn.dataset.status);
+});
+$("scoreCounts").addEventListener("click",function(e){
+ const btn=e.target.closest(".score-count-btn");
+ if(btn)toggleReportFilter(btn.dataset.status);
+});
+$("scoreHintRight").addEventListener("click",function(e){
+ if(e.target.closest(".score-filter-chip"))setReportFilter("");
+});
 function summaryText(){
  const data=state(),o=summarize(data),c=o.counts,lines=[];
  lines.push("Real Estate AI Self-Assessment: Your AI maturity report");
