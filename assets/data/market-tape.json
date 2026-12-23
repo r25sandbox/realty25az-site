@@ -1,19 +1,19 @@
 {
-  "week_of": "2026-12-16",
-  "week_label": "Week of Dec 16",
+  "week_of": "2026-12-23",
+  "week_label": "Week of Dec 23",
   "href": "https://www.linkedin.com/company/realty25az/posts/",
   "rate": {
     "label": "MND 30Y Fixed",
-    "value": "7.25%",
-    "prior": "7.35%",
-    "direction": "down",
-    "delta_pts": 0.10
+    "value": "7.40%",
+    "prior": "7.25%",
+    "direction": "up",
+    "delta_pts": 0.15
   },
   "areas": [
-    {"label": "N. Scottsdale", "prefix": "N. ", "name": "Scottsdale", "lean": "B"},
+    {"label": "N. Scottsdale", "prefix": "N. ", "name": "Scottsdale", "lean": "L"},
     {"label": "Chandler", "name": "Chandler", "lean": "L"},
     {"label": "Gilbert", "name": "Gilbert", "lean": "B"},
-    {"label": "North Phoenix near TSMC", "prefix": "N. ", "name": "Phoenix near TSMC", "lean": "R"}
+    {"label": "North Phoenix near TSMC", "prefix": "N. ", "name": "Phoenix near TSMC", "lean": "L"}
   ],
   "quotes": [
     {"text": "“He usually responded within minutes of sending a text or email.”", "source": "Realty 25 AZ Client"},
