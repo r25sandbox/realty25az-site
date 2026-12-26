@@ -1,18 +1,13 @@
 (function(){
-  var AUDIENCE_LABEL={investors:"Investors","re-agents":"Real Estate Agents"};
-  var state={q:"",audience:"",group:"",area:""};
+  var state={q:"",group:"",area:""};
   var catalog={groups:[],items:[]};
 
   function $(id){return document.getElementById(id);}
   function norm(s){return String(s||"").toLowerCase();}
-  function audienceText(list){
-    return (list||[]).map(function(a){return AUDIENCE_LABEL[a]||a;}).join(" ");
-  }
   function haystack(item){
-    return [item.title,item.summary,audienceText(item.audiences),item.group,item.area,item.slug].join(" ");
+    return [item.title,item.summary,item.group,item.area,item.slug].join(" ");
   }
   function matches(item){
-    if(state.audience && item.audiences.indexOf(state.audience)===-1) return false;
     if(state.group && item.groupSlug!==state.group) return false;
     if(state.area && item.areaSlug!==state.area) return false;
     if(state.q){
@@ -24,15 +19,12 @@
   function readParams(){
     var p=new URLSearchParams(location.search);
     state.q=(p.get("q")||"").trim();
-    var audience=(p.get("audience")||"").trim();
-    state.audience=(audience==="investors"||audience==="re-agents")?audience:"";
     state.group=(p.get("group")||"").trim();
     state.area=(p.get("area")||"").trim();
   }
   function writeParams(){
     var p=new URLSearchParams();
     if(state.q) p.set("q",state.q);
-    if(state.audience) p.set("audience",state.audience);
     if(state.group) p.set("group",state.group);
     if(state.area) p.set("area",state.area);
     var next=location.pathname+(p.toString()?"?"+p.toString():"")+location.hash;
@@ -87,12 +79,6 @@
       }
       var meta=document.createElement("div");
       meta.className="lib-meta";
-      item.audiences.forEach(function(a){
-        var tag=document.createElement("span");
-        tag.className="lib-tag";
-        tag.textContent=AUDIENCE_LABEL[a]||a;
-        meta.append(tag);
-      });
       var group=document.createElement("span");
       group.className="lib-group";
       group.textContent=item.group+" / "+item.area;
@@ -125,7 +111,6 @@
     $("libCount").textContent="Showing "+items.length+" of "+catalog.items.length;
     $("libSearch").value=state.q;
     $("libClear").hidden=!state.q;
-    setPressed($("audiencePills"), state.audience, "data-audience");
     setPressed($("groupPills"), state.group, "data-group");
     renderChip();
     renderList(items);
@@ -141,13 +126,6 @@
       writeParams();
       render();
       $("libSearch").focus();
-    });
-    $("audiencePills").addEventListener("click",function(e){
-      var btn=e.target.closest("button");
-      if(!btn) return;
-      state.audience=btn.getAttribute("data-audience")||"";
-      writeParams();
-      render();
     });
     $("groupPills").addEventListener("click",function(e){
       var btn=e.target.closest("button");
