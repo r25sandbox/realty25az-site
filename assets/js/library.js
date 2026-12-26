@@ -77,26 +77,16 @@
       }else{
         row.setAttribute("aria-disabled","true");
       }
-      var meta=document.createElement("div");
-      meta.className="lib-meta";
-      var group=document.createElement("span");
-      group.className="lib-group";
-      group.textContent=item.group+" / "+item.area;
-      meta.append(group);
-      if(item.comingSoon){
-        var soon=document.createElement("span");
-        soon.className="lib-soon";
-        soon.textContent="COMING SOON";
-        meta.append(soon);
-      }
       var title=document.createElement("strong");
       title.className="lib-title";
       title.textContent=item.title;
-      var summary=document.createElement("span");
-      summary.className="lib-summary";
-      summary.textContent=item.comingSoon?item.summary+" Coming soon.":item.summary;
-      row.append(meta,title,summary);
-      if(!item.comingSoon){
+      row.append(title);
+      if(item.comingSoon){
+        var soon=document.createElement("span");
+        soon.className="lib-soon";
+        soon.textContent="Coming soon";
+        row.append(soon);
+      }else{
         var arrow=document.createElement("span");
         arrow.className="lib-arrow";
         arrow.setAttribute("aria-hidden","true");
