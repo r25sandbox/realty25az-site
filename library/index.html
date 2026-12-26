@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Library | Realty 25 AZ</title>
-<meta name="description" content="A free single-family rental diagnostic you run in your own chat. No signup and no email.">
+<meta name="description" content="Searchable guides for investors and real estate agents in North Scottsdale and nearby.">
 <link rel="canonical" href="https://www.realty25az.com/library/">
 <meta property="og:site_name" content="Realty 25 AZ">
 <meta property="og:title" content="Library | Realty 25 AZ">
-<meta property="og:description" content="A free single-family rental diagnostic you run in your own chat. No signup and no email.">
+<meta property="og:description" content="Searchable guides for investors and real estate agents in North Scottsdale and nearby.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.realty25az.com/library/">
 <meta property="og:image" content="https://www.realty25az.com/assets/img/share.jpg">
@@ -16,12 +16,49 @@
 <meta property="og:image:height" content="543">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Library | Realty 25 AZ">
-<meta name="twitter:description" content="A free single-family rental diagnostic you run in your own chat. No signup and no email.">
+<meta name="twitter:description" content="Searchable guides for investors and real estate agents in North Scottsdale and nearby.">
 <meta name="twitter:image" content="https://www.realty25az.com/assets/img/share.jpg">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.lib{background:#F4F6F5;color:#0D0E10}
+.lib-wrap{max-width:888px;margin:0 auto;padding:16px 16px 40px}
+.lib h1{margin:0 0 4px;font-size:1.7rem;line-height:1.15;letter-spacing:-.03em}
+.lib-lead{margin:0 0 12px;font-size:15px;color:#4D4D55}
+.lib-search{position:relative;margin:0 0 10px}
+.lib-search input{width:100%;min-height:44px;padding:10px 42px 10px 12px;border:1px solid #0D0E10;border-radius:0;background:#fff;color:#0D0E10;font:inherit;font-size:16px}
+.lib-search input:focus{outline:2px solid #C8A96E;outline-offset:2px}
+.lib-clear{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:transparent;color:#0D0E10;font-size:22px;line-height:1;cursor:pointer}
+.lib-pills{display:flex;gap:6px;margin:0 0 8px}
+.lib-pills-audience{flex-wrap:wrap}
+.lib-pills-group{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.lib-pill{flex:none;margin:0;padding:8px 10px;border:1px solid #0D0E10;border-radius:0;background:#fff;color:#0D0E10;font:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer}
+.lib-pill.is-on{background:#0D0E10;color:#fff;box-shadow:inset 0 -3px 0 #C8A96E}
+.lib-pill:focus-visible,.lib-clear:focus-visible,.lib-chip:focus-visible,.lib-row:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}
+.lib-count{margin:0 0 8px;font-size:13px;color:#4D4D55}
+.lib-chip-row{margin:0 0 10px}
+.lib-chip{margin:0;padding:6px 8px;border:0;border-radius:0;background:#0D0E10;color:#fff;font:inherit;font-size:11px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.lib-list{display:flex;flex-direction:column;gap:8px}
+.lib-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px;border:1px solid #CFD4D1;border-radius:0;background:#fff;color:inherit;text-decoration:none}
+.lib-row.is-soon{background:#F7F5F0}
+.lib-meta{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lib-tag,.lib-group,.lib-soon{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.lib-tag{padding:2px 6px;border:1px solid #CFD4D1;background:#F4F6F5;color:#0D0E10}
+.lib-group{color:#4D4D55;font-weight:600}
+.lib-soon{padding:2px 6px;border:1px solid #E4D3A4;background:#FDF3D7;color:#7A5A12}
+.lib-title{grid-column:1;font-size:16px;line-height:1.3}
+.lib-summary{grid-column:1;font-size:14px;color:#4D4D55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-arrow{grid-column:2;grid-row:2 / span 2;align-self:center;font-size:20px;color:#0D0E10}
+.lib-empty{margin:8px 0;color:#4D4D55}
+.lib-fallback{margin-top:16px}
+.lib-fallback a{display:block;margin:6px 0}
+@media(min-width:721px){
+.lib-wrap{padding:20px 24px 56px}
+.lib-pills-group{flex-wrap:wrap;overflow:visible}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +74,7 @@
 <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="resources-menu">Resources</button>
 <ul id="resources-menu" class="nav-drop-panel">
 <li><a href="../resources/housing-signal/">Housing Signal</a></li>
-<li><a href="../guides/">Guides</a></li>
+<li><a href="../library/" aria-current="page">Library</a></li>
 <li><a href="../resources/cash-flow-calculator/">Cash flow calculator</a></li>
 <li><a href="../resources/equity-calculator/">Equity calculator</a></li>
 <li><a href="../resources/rental-comp/">RentalComp</a></li>
@@ -56,17 +93,37 @@
 </div>
 </header>
 <div id="r25-strip" class="r25-strip-slot"><noscript><section class="r25-strip" aria-label="Client quotes"><div class="r25-flip"><p class="r25-quote">“He usually responded within minutes of sending a text or email.”</p><span class="r25-src">Realty 25 AZ Client</span></div></section></noscript></div>
-<main id="main">
-<section class="hero" style="padding:96px 0 40px"><div class="wrap">
-<p class="label">Library</p>
-<h1>Library.</h1>
-<p class="lead">A file you run in your own chat. No signup and no email.</p>
-</div></section>
-<section class="band alt"><div class="wrap">
-<div class="grid three">
-<a class="card guide" href="sfr-target-niche-diagnostic/"><span class="n">Diagnostic</span><h3>What kind of single-family rental investor are you?</h3><p class="muted">A free diagnostic you run in your own chat. Download the file, open it in your chat, and type Start.</p><span class="text-link">Open the page →</span></a>
+<main id="main" class="lib">
+<div class="lib-wrap">
+<h1>Library</h1>
+<p class="lib-lead">Guides for investors and real estate agents.</p>
+<div class="lib-search">
+<label class="skip" for="libSearch">Search the library</label>
+<input id="libSearch" type="search" placeholder="Search guides" autocomplete="off">
+<button type="button" class="lib-clear" id="libClear" hidden aria-label="Clear search">×</button>
 </div>
-</div></section>
+<div class="lib-pills lib-pills-audience" id="audiencePills" role="group" aria-label="Audience">
+<button type="button" class="lib-pill is-on" data-audience="" aria-pressed="true">All</button>
+<button type="button" class="lib-pill" data-audience="investors" aria-pressed="false">Investors</button>
+<button type="button" class="lib-pill" data-audience="re-agents" aria-pressed="false">Real Estate Agents</button>
+</div>
+<div class="lib-pills lib-pills-group" id="groupPills" role="group" aria-label="Group">
+<button type="button" class="lib-pill is-on" data-group="" aria-pressed="true">All</button>
+</div>
+<p class="lib-count" id="libCount" aria-live="polite">Showing 0 of 0</p>
+<div class="lib-chip-row" id="areaChip" hidden></div>
+<div class="lib-list" id="libList"></div>
+<noscript>
+<div class="lib-fallback">
+<p>Open a live guide:</p>
+<a href="find-a-tenant/">What does it take to find a tenant for your rental?</a>
+<a href="self-managing/">Thinking about self managing?</a>
+<a href="questions-to-ask/">Questions to ask a property manager before you sign</a>
+<a href="five-filters/">Five filters for choosing a housing market</a>
+<a href="sfr-target-niche-diagnostic/">What kind of single-family rental investor are you?</a>
+</div>
+</noscript>
+</div>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">
@@ -93,5 +150,6 @@
 </footer>
 <script src="../assets/js/site-banner.js" defer></script>
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/library.js" defer></script>
 </body>
 </html>

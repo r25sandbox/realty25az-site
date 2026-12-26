@@ -152,7 +152,7 @@
 <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="resources-menu">Resources</button>
 <ul id="resources-menu" class="nav-drop-panel">
 <li><a href="../../resources/housing-signal/">Housing Signal</a></li>
-<li><a href="../../guides/">Guides</a></li>
+<li><a href="../../library/">Library</a></li>
 <li><a href="../../resources/cash-flow-calculator/">Cash flow calculator</a></li>
 <li><a href="../../resources/equity-calculator/">Equity calculator</a></li>
 <li><a href="../../resources/rental-comp/">RentalComp</a></li>
@@ -254,13 +254,25 @@ const hint={
 "AI Capacity / Cost Optimization":"Manage model usage, costs and capacity.",
 };
 const choices=[["","Choose status"],["na","Not applicable"],["manual","Gap / no AI"],["partial","Some AI assistance"],["live","AI in routine use"]];
-// Suggested guide slugs, not URLs. Leave guide_url empty until a guide is published:
-// prospecting-lead-generation, web-presence, marketing-relationship-management,
-// seller-representation, buyer-representation, client-communication-operating-style,
-// communication-inbox, transaction-management-closing, compliance-guardrails,
-// vendor-quote-decisions, property-management, billing-and-cycle-close,
-// executive, board-of-directors, automation-tool-choice, ai-capacity-cost-optimization
-const list=catalog.flatMap(([domain,names])=>names.map(name=>({domain,name,guide_url:""})));
+const areaSlug={
+"Prospecting / Lead Generation":"prospecting-lead-generation",
+"Web Presence":"web-presence",
+"Marketing / Relationship Management":"marketing-relationship-management",
+"Seller Representation":"seller-representation",
+"Buyer Representation":"buyer-representation",
+"Client Communication / Operating Style":"client-communication-operating-style",
+"Communication / Inbox":"communication-inbox",
+"Transaction Management / Closing":"transaction-management-closing",
+"Compliance / Guardrails":"compliance-guardrails",
+"Vendor / Quote Decisions":"vendor-quote-decisions",
+"Property Management":"property-management",
+"Billing and cycle close":"billing-and-cycle-close",
+"Executive":"executive",
+"Board of Directors":"board-of-directors",
+"Automation / Tool Choice":"automation-tool-choice",
+"AI Capacity / Cost Optimization":"ai-capacity-cost-optimization"
+};
+const list=catalog.flatMap(([domain,names])=>names.map(name=>({domain,name,guide_url:"../../library/?area="+areaSlug[name]})));
 const $=id=>document.getElementById(id);
 function radios(i){return Array.from(document.querySelectorAll('input[name="q'+i+'"]'));}
 function getStatus(i){const c=radios(i).find(r=>r.checked);return c?c.value:"";}
