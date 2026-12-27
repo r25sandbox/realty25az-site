@@ -1,11 +1,29 @@
 {
   "groups": [
-    {"slug": "find-business", "name": "Find Business"},
-    {"slug": "win-business", "name": "Win Business"},
-    {"slug": "serve-clients", "name": "Serve Clients"},
-    {"slug": "put-deals-together", "name": "Put Deals Together"},
-    {"slug": "keep-clients", "name": "Keep Clients"},
-    {"slug": "run-the-business", "name": "Run the Business"}
+    {
+      "slug": "find-business",
+      "name": "Find Business"
+    },
+    {
+      "slug": "win-business",
+      "name": "Win Business"
+    },
+    {
+      "slug": "serve-clients",
+      "name": "Serve Clients"
+    },
+    {
+      "slug": "put-deals-together",
+      "name": "Put Deals Together"
+    },
+    {
+      "slug": "keep-clients",
+      "name": "Keep Clients"
+    },
+    {
+      "slug": "run-the-business",
+      "name": "Run the Business"
+    }
   ],
   "items": [
     {
@@ -13,7 +31,9 @@
       "title": "What does it take to find a tenant for your rental?",
       "summary": "A walk through of the work, before the first rent check clears.",
       "href": "find-a-tenant/",
-      "audiences": ["investors"],
+      "audiences": [
+        "investors"
+      ],
       "group": "Keep Clients",
       "groupSlug": "keep-clients",
       "area": "Property Management",
@@ -25,7 +45,9 @@
       "title": "Thinking about self managing? A checklist before you fire your manager",
       "summary": "A checklist before you fire your manager, and a fair look at both paths.",
       "href": "self-managing/",
-      "audiences": ["investors"],
+      "audiences": [
+        "investors"
+      ],
       "group": "Keep Clients",
       "groupSlug": "keep-clients",
       "area": "Property Management",
@@ -37,7 +59,9 @@
       "title": "Questions to ask a property manager before you sign",
       "summary": "Twelve questions, and one line on why each one matters.",
       "href": "questions-to-ask/",
-      "audiences": ["investors"],
+      "audiences": [
+        "investors"
+      ],
       "group": "Keep Clients",
       "groupSlug": "keep-clients",
       "area": "Property Management",
@@ -49,7 +73,9 @@
       "title": "Five filters for choosing a housing market",
       "summary": "How we look at a market around a single-family rental in North Scottsdale and nearby.",
       "href": "five-filters/",
-      "audiences": ["investors"],
+      "audiences": [
+        "investors"
+      ],
       "group": "Run the Business",
       "groupSlug": "run-the-business",
       "area": "Executive",
@@ -61,7 +87,9 @@
       "title": "What kind of single-family rental investor are you?",
       "summary": "A free diagnostic you run in your own chat. Download the file, open it, and type Start.",
       "href": "sfr-target-niche-diagnostic/",
-      "audiences": ["investors"],
+      "audiences": [
+        "investors"
+      ],
       "group": "Run the Business",
       "groupSlug": "run-the-business",
       "area": "Executive",
@@ -70,195 +98,229 @@
     },
     {
       "slug": "prospecting-lead-generation",
-      "title": "Prospecting / Lead Generation",
-      "summary": "Find leads, qualify and follow up.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "8 ways to put AI to work on lead generation",
+      "summary": "Use AI to connect the tools you already have, save time and convert more leads. No new software unless genuinely necessary.",
+      "href": "prospecting-lead-generation/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Find Business",
       "groupSlug": "find-business",
       "area": "Prospecting / Lead Generation",
       "areaSlug": "prospecting-lead-generation",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "web-presence",
-      "title": "Web Presence",
-      "summary": "Maintain website and online profiles.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to make your web presence work harder with AI",
+      "summary": "Your website and online profiles should answer the questions clients ask. AI can help maintain them without adding another marketing platform.",
+      "href": "web-presence/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Find Business",
       "groupSlug": "find-business",
       "area": "Web Presence",
       "areaSlug": "web-presence",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "marketing-relationship-management",
-      "title": "Marketing / Relationship Management",
-      "summary": "Sphere, campaigns and relationship follow-up.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to stay in touch with the people who already know you",
+      "summary": "Good marketing starts with relationships, not more software. AI can help you remember the right people, the right context and the right time to reach out.",
+      "href": "marketing-relationship-management/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Find Business",
       "groupSlug": "find-business",
       "area": "Marketing / Relationship Management",
       "areaSlug": "marketing-relationship-management",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "seller-representation",
-      "title": "Seller Representation",
-      "summary": "Prepare listings, CMAs and seller presentations.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to prepare for your next listing with AI",
+      "summary": "A seller needs judgment, evidence and a clear plan. AI can help organize the work behind your listing presentation without replacing professional pricing decisions.",
+      "href": "seller-representation/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Win Business",
       "groupSlug": "win-business",
       "area": "Seller Representation",
       "areaSlug": "seller-representation",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "buyer-representation",
-      "title": "Buyer Representation",
-      "summary": "Buyer criteria, research and offer preparation.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to make buyer representation more focused with AI",
+      "summary": "The better you understand a buyer, the less time you waste showing the wrong homes. AI can help connect the criteria, research and next steps you already maintain.",
+      "href": "buyer-representation/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Win Business",
       "groupSlug": "win-business",
       "area": "Buyer Representation",
       "areaSlug": "buyer-representation",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "client-communication-operating-style",
-      "title": "Client Communication / Operating Style",
-      "summary": "Adapt communication and service to clients.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to give clients better service with less busywork",
+      "summary": "Clients want clarity and timely answers, not another app to check. AI can help you maintain context and communicate in the way your clients prefer.",
+      "href": "client-communication-operating-style/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Serve Clients",
       "groupSlug": "serve-clients",
       "area": "Client Communication / Operating Style",
       "areaSlug": "client-communication-operating-style",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "communication-inbox",
-      "title": "Communication / Inbox",
-      "summary": "Triage messages and convert them into work.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to turn your inbox into work instead of a full-time job",
+      "summary": "An inbox should be an intake channel, not your system of record. AI can help turn messages into decisions, tasks and follow-ups using the tools you already have.",
+      "href": "communication-inbox/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Serve Clients",
       "groupSlug": "serve-clients",
       "area": "Communication / Inbox",
       "areaSlug": "communication-inbox",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "transaction-management-closing",
-      "title": "Transaction Management / Closing",
-      "summary": "Coordinate milestones, documents and deadlines.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to keep a real estate transaction on track with AI",
+      "summary": "A transaction is a sequence of commitments, documents and deadlines. AI can help keep the pieces together while you remain responsible for the deal.",
+      "href": "transaction-management-closing/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Put Deals Together",
       "groupSlug": "put-deals-together",
       "area": "Transaction Management / Closing",
       "areaSlug": "transaction-management-closing",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "compliance-guardrails",
-      "title": "Compliance / Guardrails",
-      "summary": "Monitor requirements and flag issues for professional review.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to keep compliance from becoming an afterthought",
+      "summary": "Compliance should be built into your workflow, not reconstructed after something goes wrong. AI can help organize requirements and surface questions for professional review.",
+      "href": "compliance-guardrails/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Put Deals Together",
       "groupSlug": "put-deals-together",
       "area": "Compliance / Guardrails",
       "areaSlug": "compliance-guardrails",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "vendor-quote-decisions",
-      "title": "Vendor / Quote Decisions",
-      "summary": "Compare quotes and coordinate vendor decisions.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to make better vendor and quote decisions with AI",
+      "summary": "The cheapest quote is not always the best value. AI can help you compare the actual scope, identify gaps and coordinate the next step.",
+      "href": "vendor-quote-decisions/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Put Deals Together",
       "groupSlug": "put-deals-together",
       "area": "Vendor / Quote Decisions",
       "areaSlug": "vendor-quote-decisions",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "property-management",
-      "title": "Property Management",
-      "summary": "Rental workflows, maintenance and owner communication.",
-      "href": "",
-      "audiences": ["re-agents", "investors"],
+      "title": "8 ways to make property management quieter with AI",
+      "summary": "A rental requires predictable operations, timely repairs and informed owners. AI can reduce the coordination burden without taking over professional decisions.",
+      "href": "property-management/",
+      "audiences": [
+        "re-agents",
+        "investors"
+      ],
       "group": "Keep Clients",
       "groupSlug": "keep-clients",
       "area": "Property Management",
       "areaSlug": "property-management",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "billing-and-cycle-close",
-      "title": "Billing and cycle close",
-      "summary": "Track invoices, recurring charges and reconciliation.",
-      "href": "",
-      "audiences": ["re-agents", "investors"],
+      "title": "6 ways to make billing and month-end less painful with AI",
+      "summary": "Billing becomes difficult when invoices, approvals and payments live in different places. AI can help organize the evidence and surface items that need reconciliation.",
+      "href": "billing-and-cycle-close/",
+      "audiences": [
+        "re-agents",
+        "investors"
+      ],
       "group": "Keep Clients",
       "groupSlug": "keep-clients",
       "area": "Billing and cycle close",
       "areaSlug": "billing-and-cycle-close",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "executive",
-      "title": "Executive",
-      "summary": "Review performance, priorities and business decisions.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to run your business instead of reacting to it",
+      "summary": "A solo operator still needs time to think like the owner. AI can help turn scattered operational facts into focused decisions and priorities.",
+      "href": "executive/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Run the Business",
       "groupSlug": "run-the-business",
       "area": "Executive",
       "areaSlug": "executive",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "board-of-directors",
-      "title": "Board of Directors",
-      "summary": "Get structured advice and challenge your decisions, even as a solo operator.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to get the benefit of a board of directors as a solo operator",
+      "summary": "You do not need a boardroom to examine a decision from multiple perspectives. AI can help challenge assumptions and make tradeoffs visible.",
+      "href": "board-of-directors/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Run the Business",
       "groupSlug": "run-the-business",
       "area": "Board of Directors",
       "areaSlug": "board-of-directors",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "automation-tool-choice",
-      "title": "Automation / Tool Choice",
-      "summary": "Choose tools and decide what should be deterministic versus AI-assisted.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to automate the right things, not everything",
+      "summary": "Buying another tool is often easier than fixing a broken process. AI can help you decide what to delete, simplify, connect or automate.",
+      "href": "automation-tool-choice/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Run the Business",
       "groupSlug": "run-the-business",
       "area": "Automation / Tool Choice",
       "areaSlug": "automation-tool-choice",
-      "comingSoon": true
+      "comingSoon": false
     },
     {
       "slug": "ai-capacity-cost-optimization",
-      "title": "AI Capacity / Cost Optimization",
-      "summary": "Manage model usage, costs and capacity.",
-      "href": "",
-      "audiences": ["re-agents"],
+      "title": "6 ways to get more useful work from your AI budget",
+      "summary": "The goal is outcomes per dollar and per hour, not maximum usage of the most expensive model. AI can help audit its own place in your workflow.",
+      "href": "ai-capacity-cost-optimization/",
+      "audiences": [
+        "re-agents"
+      ],
       "group": "Run the Business",
       "groupSlug": "run-the-business",
       "area": "AI Capacity / Cost Optimization",
       "areaSlug": "ai-capacity-cost-optimization",
-      "comingSoon": true
+      "comingSoon": false
     }
   ]
 }
