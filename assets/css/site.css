@@ -68,6 +68,14 @@ button.btn:focus-visible{outline:2px solid #0E0E10;outline-offset:3px}
 .guide-share .note{margin:10px 0 0}
 .guide-share-status{margin:8px 0 0;font-weight:600;font-size:.95rem;color:var(--ink)}
 .guide-share-status:empty{display:none;margin:0}
+.guide-share .guide-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.guide-ai-btn,.guide-ai-copy,.guide-share .guide-share-btn,.guide-share .md-download{min-height:44px;min-width:44px;border-radius:0}
+.guide-ai-btn:disabled{opacity:.55;cursor:wait}
+.guide-ai-status{margin:8px 0 0;font-weight:600;font-size:.95rem;color:var(--ink)}
+.guide-ai-status:empty{display:none;margin:0}
+.guide-share.has-ai-primary .guide-share-btn{background:transparent;color:var(--btn)}
+.guide-share.has-ai-primary .guide-share-btn:hover{background:var(--bg2)}
+.guide-ai-btn:focus-visible,.guide-ai-copy:focus-visible,.guide-share .md-download:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}
 .signal-card .kicker{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--label);display:block;margin:0 0 12px}
 .signal-metric{font-weight:700;font-size:1.35rem;line-height:1.25;letter-spacing:-.02em;margin:0 0 .75em;color:var(--ink)}
 .signal-card a{font-weight:600}
