@@ -17,9 +17,9 @@
 
   var box=null;
   var actions=null;
+  var slot=null;
   var openBtn=null;
   var copyBtn=null;
-  var downloadLink=null;
   var statusEl=null;
 
   function $(sel, root){return (root||document).querySelector(sel);}
@@ -37,28 +37,23 @@
 
   function ensureUi(){
     box=$('.guide-share');
-    if(!box){
-      var host=$('main h1');
-      if(!host||!host.parentNode) return false;
-      box=document.createElement('div');
-      box.className='guide-share';
-      host.parentNode.insertBefore(box, host.nextSibling);
-    }
+    if(!box) return false;
     actions=$('.guide-actions', box);
-    if(!actions){
-      actions=document.createElement('div');
-      actions.className='guide-actions';
-      box.insertBefore(actions, box.firstChild);
+    if(!actions) return false;
+    slot=$('.guide-ai-slot', actions);
+    if(!slot){
+      slot=document.createElement('div');
+      slot.className='guide-ai-slot';
+      actions.insertBefore(slot, actions.firstChild);
     }
+    slot.classList.add('is-reserved');
     statusEl=$('.guide-ai-status', box);
     if(!statusEl){
       statusEl=document.createElement('p');
       statusEl.className='guide-ai-status';
       statusEl.setAttribute('role','status');
       statusEl.setAttribute('aria-live','polite');
-      var shareStatus=$('.guide-share-status', box);
-      if(shareStatus&&shareStatus.parentNode===box) box.insertBefore(statusEl, shareStatus.nextSibling);
-      else box.appendChild(statusEl);
+      actions.parentNode.insertBefore(statusEl, actions.nextSibling);
     }
     return true;
   }
@@ -68,74 +63,43 @@
     btn.type='button';
     btn.className='btn guide-ai-btn';
     btn.textContent='Open in your AI';
-    btn.disabled=true;
-    btn.setAttribute('aria-disabled','true');
     return btn;
   }
 
   function makeCopyBtn(){
     var btn=document.createElement('button');
     btn.type='button';
-    btn.className='btn ghost guide-ai-copy';
+    btn.className='btn guide-ai-copy';
     btn.textContent='Copy guide text';
     return btn;
   }
 
-  function makeDownloadLink(){
-    var a=document.createElement('a');
-    a.className='md-download';
-    a.href='../'+mdName;
-    a.setAttribute('download', mdName);
-    a.textContent='Download .md';
-    return a;
-  }
-
-  function hasDownloadMd(){
-    return Array.prototype.some.call(document.querySelectorAll('a'), function(a){
-      return (a.textContent||'').trim()==='Download .md';
-    });
-  }
-
-  function hideOpen(){
-    if(openBtn){
-      openBtn.hidden=true;
-      openBtn.disabled=true;
-      openBtn.setAttribute('aria-disabled','true');
-    }
-    if(box) box.classList.remove('has-ai-primary');
+  function clearSlot(){
+    if(!slot) return;
+    slot.replaceChildren();
+    slot.classList.remove('is-reserved');
+    openBtn=null;
+    copyBtn=null;
   }
 
   function showOpen(){
-    if(!openBtn){
-      openBtn=makeOpenBtn();
-      openBtn.addEventListener('click', onOpenClick);
-      actions.insertBefore(openBtn, actions.firstChild);
-    }
-    openBtn.hidden=false;
-    openBtn.disabled=false;
-    openBtn.removeAttribute('aria-disabled');
-    if(box) box.classList.add('has-ai-primary');
+    clearSlot();
+    openBtn=makeOpenBtn();
+    openBtn.addEventListener('click', onOpenClick);
+    slot.appendChild(openBtn);
+    slot.classList.add('is-reserved');
   }
 
-  function showFallback(){
-    hideOpen();
-    if(!hasDownloadMd()){
-      if(!downloadLink){
-        downloadLink=makeDownloadLink();
-        actions.appendChild(downloadLink);
-      }
-      downloadLink.hidden=false;
-    }
-    if(!copyBtn){
-      copyBtn=makeCopyBtn();
-      copyBtn.addEventListener('click', onCopyClick);
-      actions.appendChild(copyBtn);
-    }
-    copyBtn.hidden=false;
+  function showCopy(){
+    clearSlot();
+    copyBtn=makeCopyBtn();
+    copyBtn.addEventListener('click', onCopyClick);
+    slot.appendChild(copyBtn);
+    slot.classList.add('is-reserved');
   }
 
-  function hideFallbackCopy(){
-    if(copyBtn) copyBtn.hidden=true;
+  function hideButtons(){
+    clearSlot();
   }
 
   function legacyCopy(text){
@@ -194,13 +158,13 @@
     }
     return Promise.resolve(result).then(function(){
       pending=false;
-      if(openBtn&&!openBtn.hidden){
+      if(openBtn){
         openBtn.disabled=false;
         openBtn.removeAttribute('aria-disabled');
       }
     }, function(err){
       pending=false;
-      if(openBtn&&!openBtn.hidden){
+      if(openBtn){
         openBtn.disabled=false;
         openBtn.removeAttribute('aria-disabled');
       }
@@ -218,7 +182,7 @@
         file=txtFile;
         preferTxt=true;
       }else{
-        showFallback();
+        showCopy();
         return;
       }
     }
@@ -232,7 +196,7 @@
         setStatus('Tap Open in your AI again to send a plain text copy.');
         return;
       }
-      showFallback();
+      showCopy();
       setStatus('File sharing did not work. Download the Markdown file or copy the guide text.');
     });
   }
@@ -246,11 +210,10 @@
   function afterPreload(){
     ready=true;
     if(canShareFile(mdFile)||canShareFile(txtFile)){
-      hideFallbackCopy();
       showOpen();
       return;
     }
-    showFallback();
+    showCopy();
   }
 
   function preloadFailed(){
@@ -258,17 +221,7 @@
     mdFile=null;
     txtFile=null;
     mdText='';
-    hideOpen();
-    hideFallbackCopy();
-    if(openBtn&&openBtn.parentNode) openBtn.parentNode.removeChild(openBtn);
-    openBtn=null;
-    if(!hasDownloadMd()){
-      if(!downloadLink){
-        downloadLink=makeDownloadLink();
-        actions.appendChild(downloadLink);
-      }
-      downloadLink.hidden=false;
-    }
+    hideButtons();
   }
 
   if(!ensureUi()) return;
