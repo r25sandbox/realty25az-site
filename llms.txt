@@ -45,7 +45,7 @@ Tenants pay rent to the owner directly. Vendors bill the owner directly. We do n
 - [SFR target niche diagnostic](https://www.realty25az.com/library/sfr-target-niche-diagnostic/): What kind of single-family rental investor are you?
 - [SFR target niche diagnostic (Markdown)](https://www.realty25az.com/library/sfr-target-niche-diagnostic.md)
 - [Privacy](https://www.realty25az.com/privacy/)
-- [Owner portal](https://prcllc.atlassian.net/servicedesk/customer/user/requests?page=1): Existing clients
+- [Owner portal](https://owners.realty25az.com): Existing clients
 
 ## Optional
 - Contact by SMS or phone rather than a long form.
