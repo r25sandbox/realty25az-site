@@ -1,6 +1,6 @@
 (function(){
   var tapeSlot=document.getElementById('r25-tape');
-  var stripSlot=document.getElementById('r25-strip');
+  var stripSlot=document.querySelector('.home #r25-strip.hero-quote');
   if(!tapeSlot&&!stripSlot) return;
 
   if(!document.getElementById('r25-banner-fonts')){
