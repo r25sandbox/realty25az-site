@@ -114,7 +114,9 @@ button.btn:focus-visible{outline:2px solid #0E0E10;outline-offset:3px}
 .btn{letter-spacing:.04em;text-transform:uppercase;font-size:.88rem}
 .nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
 .nav-drop{position:relative}
-.nav-drop-btn{background:none;border:0;color:#fff;font:inherit;font-size:.94rem;font-weight:500;cursor:pointer;padding:0}
+.nav-drop-btn{background:none;border:0;color:#fff;font:inherit;font-size:.94rem;font-weight:500;line-height:1.65;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.nav-drop-btn::after{content:"";width:6px;height:6px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg) translateY(-1px);flex:none;pointer-events:none}
+.nav-drop-btn[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-1px)}
 .nav-drop-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .nav-drop-btn[aria-expanded=true]{text-decoration:underline;text-underline-offset:6px}
 .nav-drop-panel{display:none;position:absolute;top:calc(100% + 14px);left:0;min-width:240px;margin:0;padding:8px 0;list-style:none;background:#0E0E10;border:1px solid rgba(255,255,255,.18);z-index:30}
@@ -122,8 +124,12 @@ button.btn:focus-visible{outline:2px solid #0E0E10;outline-offset:3px}
 .nav-drop-panel a{display:block;padding:10px 16px;white-space:nowrap}
 @media(max-width:900px){
 .nav-drop{width:100%}
+.nav .nav-drop-btn{padding:12px 0;width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;font-size:.94rem;font-weight:500;line-height:1.65;min-height:44px;justify-content:space-between;gap:12px}
 .nav-drop-panel{position:static;min-width:0;border:0;padding:0 0 0 12px;background:transparent}
 .nav-drop-panel a{padding:10px 0;white-space:normal;border-bottom:1px solid rgba(255,255,255,.1)}
+}
+@media (prefers-reduced-motion: no-preference){
+.nav-drop-btn::after{transition:transform .15s ease,margin-top .15s ease}
 }
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .price{border:1px solid var(--line);padding:32px;background:#fff;display:flex;flex-direction:column}
