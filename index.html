@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/hash-redirect.js"></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <div id="r25-tape" class="r25-tape-slot"><noscript><a class="r25-tape" href="https://www.linkedin.com/company/realty25az/posts/">This week's mortgage rate and rental mood</a></noscript></div>
 <header class="site-header">
@@ -53,15 +53,23 @@
 <a href="about/">About</a>
 <a class="btn btn-sm" href="sms:+14809202273">Text us</a>
 </nav>
+<div class="header-tools">
+<a class="header-text" href="sms:+14809202273">Text</a>
 <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div>
+</div>
 </header>
-<div id="r25-strip" class="r25-strip-slot"><noscript><section class="r25-strip" aria-label="Client quotes"><div class="r25-flip"><p class="r25-quote">“He usually responded within minutes of sending a text or email.”</p><span class="r25-src">Realty 25 AZ Client</span></div></section></noscript></div>
 <main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero hero-home"><div class="wrap hero-home-grid">
+<div class="hero-home-copy">
 <p class="hero-stack">Property Management<br>North Scottsdale</p>
 <h1>Quiet by design. Fast when it matters.</h1>
+<p class="hero-benefit">We handle tenant calls, repairs and renewals. You get your time back and keep control of expenses.</p>
 <div class="actions"><a class="btn" href="sms:+14809202273">Text us</a><a class="btn ghost" href="pricing/">See pricing</a></div>
+</div>
+<div id="r25-strip" class="r25-strip-slot hero-quote"><noscript><section class="r25-strip" aria-label="Client quotes"><div class="r25-flip"><p class="r25-quote">“He usually responded within minutes of sending a text or email.”</p><span class="r25-src">Realty 25 AZ Client</span></div></section></noscript></div>
+</div></section>
+<section class="hero-facts"><div class="wrap">
 <div class="stats">
 <div class="stat"><b>$125</b><span>per door, flat. $185 for rents over $4,000/mo.</span></div>
 <div class="stat"><b>$0</b><span>when vacant. Monthly management is $0 while the home is empty.</span></div>
@@ -93,13 +101,50 @@
 </div>
 <p style="margin-top:28px">Tenants pay rent to you directly. Vendors bill you directly. We coordinate and document the work. We do not hold a trust account.</p>
 </div></section>
-<section class="band alt"><div class="wrap">
-<div class="head narrow"><p class="label">While you are here</p><h2>Free tools for rental owners.</h2></div>
-<div class="grid three">
-<a class="card guide" href="resources/cash-flow-calculator/"><span class="n">Free</span><h3>Cash Flow Calc</h3><p class="muted">What will this property pay you?</p><span class="text-link">Open calculator →</span></a>
-<a class="card guide" href="resources/equity-calculator/"><span class="n">Free</span><h3>Equity Calc</h3><p class="muted">How much cash can you pull out and still cash flow?</p><span class="text-link">Open calculator →</span></a>
-<a class="card guide" href="resources/rental-comp/"><span class="n">Trial</span><h3>RentalComp</h3><p class="muted">Rent comps that match your home.</p><span class="text-link">Try RentalComp →</span></a>
+<section class="band alt home-tools"><div class="wrap">
+<div class="head narrow"><p class="label">While you are here</p><h2>Free tools for rental owners.</h2><p class="home-tools-sub">See what each tool can help you understand.</p></div>
+<div class="tool-preview-grid">
+<article class="tool-preview-card">
+<div class="tool-preview" aria-hidden="true">
+<p class="tool-preview-label">Sample monthly cash flow</p>
+<p class="tool-preview-figure">$415</p>
+<div class="tool-bar-row"><span>Rent $2,500</span><span class="tool-bar"><i style="width:100%"></i></span></div>
+<div class="tool-bar-row"><span>Expenses $2,085</span><span class="tool-bar"><i class="is-muted" style="width:83%"></i></span></div>
 </div>
+<h3>Cash Flow Calculator</h3>
+<p class="muted">What will this property pay you?</p>
+<a class="tool-preview-link" href="resources/cash-flow-calculator/">Open calculator <span aria-hidden="true">›</span></a>
+</article>
+<article class="tool-preview-card">
+<div class="tool-preview" aria-hidden="true">
+<p class="tool-preview-label">Sample rent comparison</p>
+<div class="tool-bar-row tool-bar-extra"><span>Comp A $2,250</span><span class="tool-bar"><i class="is-muted" style="width:85%"></i></span></div>
+<div class="tool-bar-row tool-bar-extra"><span>Comp B $2,400</span><span class="tool-bar"><i class="is-muted" style="width:91%"></i></span></div>
+<div class="tool-bar-row is-home"><span>Your home $2,500</span><span class="tool-bar"><i style="width:94%"></i></span></div>
+<div class="tool-bar-row tool-bar-extra"><span>Comp C $2,650</span><span class="tool-bar"><i class="is-muted" style="width:100%"></i></span></div>
+</div>
+<h3>RentalComp</h3>
+<p class="muted">Compare rents with similar homes.</p>
+<a class="tool-preview-link" href="resources/rental-comp/">Try RentalComp <span aria-hidden="true">›</span></a>
+</article>
+<article class="tool-preview-card">
+<div class="tool-preview" aria-hidden="true">
+<p class="tool-preview-label">Sample Phoenix signal</p>
+<p class="tool-preview-title">Inventory trend</p>
+<svg class="tool-spark" viewBox="0 0 240 88" role="img" aria-hidden="true" focusable="false">
+<polyline fill="none" stroke="#0E0E10" stroke-width="2" points="12,62 48,48 84,56 120,40 156,46 192,28 228,22"/>
+<text x="12" y="84">Jul</text>
+<text x="120" y="84" text-anchor="middle">Sep</text>
+<text x="228" y="84" text-anchor="end">Dec</text>
+</svg>
+</div>
+<h3>Housing Signal</h3>
+<p class="muted">Track the trends shaping Phoenix housing.</p>
+<a class="tool-preview-link" href="resources/housing-signal/">Explore Housing Signal <span aria-hidden="true">›</span></a>
+</article>
+</div>
+<p class="tool-preview-more"><a href="resources/equity-calculator/">Also available: Equity Calculator <span aria-hidden="true">›</span></a></p>
+<p class="tool-preview-note">Preview figures and charts are illustrative samples, not market data or financial advice.</p>
 </div></section>
 <section class="band"><div class="wrap">
 <div class="head narrow"><p class="label">In their words</p><h2>What owners say.</h2></div>
