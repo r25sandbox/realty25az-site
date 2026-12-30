@@ -310,7 +310,8 @@ a.r25-tape:focus-visible{outline:2px solid #C8A96E;outline-offset:-2px}
   .hero{padding-top:18px !important}
 }
 
-/* Home hero: quote beside the promise. Other pages keep the strip above the hero. */
+/* Rotating quotes belong only in the homepage hero. Hide legacy interior slots, including noscript. */
+.r25-strip-slot:not(.hero-quote){display:none}
 .header-tools{display:flex;align-items:center;gap:10px}
 .header-text{display:none}
 .home .hero-home{padding:28px 0 20px}
