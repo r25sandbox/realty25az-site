@@ -128,7 +128,20 @@
         flip.classList.add('r25-fade');
       }
     }
+    function lockHeroQuoteHeight(){
+      if(!stripSlot.classList.contains('hero-quote')) return;
+      var current=quoteText.textContent;
+      var max=0;
+      quotes.forEach(function(item){
+        quoteText.textContent=item.text||'';
+        max=Math.max(max, flip.offsetHeight);
+      });
+      quoteText.textContent=current;
+      flip.style.minHeight=max+'px';
+    }
     show();
+    lockHeroQuoteHeight();
+    window.addEventListener('resize', lockHeroQuoteHeight);
     if(!reduce&&quotes.length>1){
       setInterval(function(){
         idx=(idx+1)%quotes.length;
