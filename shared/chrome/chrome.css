@@ -131,22 +131,19 @@
 [data-r25-chrome] .r25-lean.landlord{color:#E5484D}
 [data-r25-chrome] .r25-tape-area-div{width:1px;height:12px;background:rgba(255,255,255,.14);flex:none}
 [data-r25-chrome] .r25-tape-date{order:4;flex:none;color:#D8D2C4;font-weight:700}
-@media(max-width:760px){
-[data-r25-chrome] a.r25-tape{flex-wrap:wrap;justify-content:space-between;align-content:center;padding:10px 10px 12px;row-gap:9px;height:auto;min-height:0;max-height:none;overflow:visible;font-size:12px;letter-spacing:.02em;line-height:1.25;white-space:normal}
+@media(max-width:900px){
+[data-r25-chrome] a.r25-tape{flex-wrap:wrap;justify-content:space-between;align-content:center;padding:10px 8px 12px;row-gap:9px;height:auto;min-height:0;max-height:none;overflow:visible;font-size:12px;letter-spacing:.02em;line-height:1.25;white-space:normal}
 [data-r25-chrome] .r25-tape-slot{min-height:72px}
 [data-r25-chrome] .r25-tape-rate{order:0;gap:6px}
 [data-r25-chrome] .r25-tape-div.d1{display:none}
 [data-r25-chrome] .r25-tape-date{order:1;margin-left:auto}
 [data-r25-chrome] .r25-tape-div.d2{display:none}
-[data-r25-chrome] .r25-tape-areas{order:2;flex:1 1 100%;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid rgba(255,255,255,.14);padding-top:9px;font-size:10px;letter-spacing:0;white-space:nowrap}
-[data-r25-chrome] .r25-tape-area{padding:0;gap:3px;min-width:0;flex:none;white-space:nowrap}
+[data-r25-chrome] .r25-tape-areas{order:2;flex:1 1 100%;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:3px;border-top:1px solid rgba(255,255,255,.14);padding-top:9px;font-size:10px;letter-spacing:0;white-space:nowrap}
+[data-r25-chrome] .r25-tape-area{padding:0;gap:2px;min-width:0;flex:none;white-space:nowrap}
 [data-r25-chrome] .r25-mood{width:6px;height:6px}
 [data-r25-chrome] .r25-tape-area-div{display:none}
 [data-r25-chrome] .r25-tape-rate-val{font-size:12.5px;letter-spacing:.02em}
 [data-r25-chrome] .r25-tape-arrow{font-size:9px}
-}
-@media(max-width:359px){
-[data-r25-chrome] .r25-tape .r25-npre{display:none}
 }
 [data-r25-chrome] .header-tools{display:flex;align-items:center;gap:10px}
 [data-r25-chrome] .header-text{display:none}
@@ -164,14 +161,6 @@
 [data-r25-chrome]:not([data-r25-ready]) .nav-drop-panel{display:block;position:static}
 [data-r25-chrome]:not([data-r25-ready]) .burger,[data-r25-chrome]:not([data-r25-ready]) .nav-drop-btn{display:none}
 [data-r25-chrome] .r25-tape-arrow.flat{color:#CFCFCF}
-@media(max-width:359px){[data-r25-chrome] .r25-tape-areas{flex-wrap:wrap;row-gap:6px}}
-
-/* Responsive gate: preserve readable text instead of clipping the four leans. */
-@media(max-width:420px){
-  [data-r25-chrome] .r25-tape-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;white-space:normal}
-  [data-r25-chrome] .r25-tape-area{min-width:0;white-space:normal;flex-wrap:nowrap}
-  [data-r25-chrome] .r25-area-name{white-space:normal;min-width:0;overflow-wrap:anywhere}
-}
 /* No-JS fallback: place expanded menu on its own row, never beside the brand. */
 [data-r25-chrome]:not([data-r25-ready]) .header-inner{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 [data-r25-chrome]:not([data-r25-ready]) .brand{order:1}
@@ -179,3 +168,16 @@
 [data-r25-chrome]:not([data-r25-ready]) .nav{order:3;flex:1 1 100%;width:100%;min-width:0;position:static}
 [data-r25-chrome]:not([data-r25-ready]) .nav-drop-panel{min-width:0;max-width:100%}
 [data-r25-chrome]:not([data-r25-ready]) .nav-drop-panel a{white-space:normal}
+
+/* Mobile tape contract: rate/date on row one; ALL four rental moods on row two.
+   Fit full names first, abbreviate only if measured width requires it. */
+[data-r25-chrome] .r25-area-compact{display:none}
+[data-r25-chrome] .r25-tape-areas[data-r25-compact] .r25-phoenix .r25-area-full,
+[data-r25-chrome] .r25-tape-areas[data-r25-tight] .r25-scottsdale .r25-area-full{display:none}
+[data-r25-chrome] .r25-tape-areas[data-r25-compact] .r25-phoenix .r25-area-compact,
+[data-r25-chrome] .r25-tape-areas[data-r25-tight] .r25-scottsdale .r25-area-compact{display:inline}
+@media(max-width:900px){
+  [data-r25-chrome] .r25-tape-areas{white-space:nowrap;flex-wrap:nowrap}
+  [data-r25-chrome] .r25-tape-area{white-space:nowrap;flex-wrap:nowrap}
+  [data-r25-chrome] .r25-area-name{white-space:nowrap;letter-spacing:-.12px}
+}
