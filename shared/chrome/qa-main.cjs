@@ -1,0 +1,33 @@
+const {chromium,webkit}=require('playwright');
+const fs=require('fs'),path=require('path'),http=require('http'),assert=require('node:assert/strict');
+const root=path.resolve('stage-root'), evidence=path.resolve('stage-evidence');fs.mkdirSync(evidence,{recursive:true});
+const fixture=fs.readFileSync(path.join(root,'assets/data/market-tape.json')), data=JSON.parse(fixture);
+const mime={'.html':'text/html','.css':'text/css','.js':'application/javascript','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.md':'text/markdown'};
+const server=http.createServer((req,res)=>{if(req.method!=='GET'){res.writeHead(405);return res.end('Stage rejects live writes')};let p=path.resolve(root,'.'+new URL(req.url,'http://local').pathname);if(!p.startsWith(root+path.sep)&&p!==root){res.writeHead(404);return res.end()};if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');if(!fs.existsSync(p)){res.writeHead(404);return res.end('not staged')};res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});res.end(fs.readFileSync(p));});
+const pages=[['home','/'],['pricing','/pricing/'],['library','/library/find-a-tenant/']];
+const cases=[];let canonicalLinks;
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+try{for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){const browser=await launcher.launch({headless:true});
+try{for(const [name,route] of pages)for(const width of [320,375,390,768,1280]){const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));let submitted=null,externalWrites=0;
+await page.route('**/*',async r=>{const url=new URL(r.request().url());if(url.origin===origin){if(url.pathname==='/__r25_staging__/inspection-request'){submitted=r.request().postDataJSON();return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'})}return r.continue()}
+if(r.request().method()!=='GET'){externalWrites++;return r.abort()}
+if(url.hostname==='www.realty25az.com'&&url.pathname==='/assets/data/market-tape.json')return r.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:fixture});
+if(url.hostname==='fonts.googleapis.com')return r.fulfill({status:200,contentType:'text/css',body:'/* deterministic fallback */'});
+return r.abort();});
+await page.goto(origin+route);await page.locator('.r25-tape-rate-val').waitFor();await page.evaluate(()=>document.fonts.ready);
+const layout=await page.evaluate(()=>{const row=document.querySelector('.r25-tape-areas'), items=[...row.querySelectorAll('.r25-tape-area')].map(e=>e.getBoundingClientRect()), rr=row.getBoundingClientRect();return {regions:document.querySelectorAll('[data-r25-region]').length,rate:document.querySelector('.r25-tape-rate-val').textContent,links:[...document.querySelectorAll('[data-r25-region] a')].map(a=>a.getAttribute('href')),visibleMain:document.querySelector('main').getBoundingClientRect().height>0,allInside:items.every(b=>b.left>=rr.left-1&&b.right<=rr.right+1&&b.left>=-1&&b.right<=innerWidth+1),oneRow:items.length===4&&items.every(b=>Math.abs(b.top-items[0].top)<1.1),rowNoOverflow:row.scrollWidth<=row.clientWidth,headerOverflow:[...document.querySelectorAll('[data-r25-region] *')].filter(e=>e.getClientRects().length&&!e.classList.contains('skip')&&getComputedStyle(e).position!=='fixed').map(e=>e.getBoundingClientRect()).some(b=>b.right>innerWidth+1||b.left<-1)}});
+assert.equal(layout.regions,2);assert.equal(layout.rate,data.rate.value);assert(layout.visibleMain&&layout.allInside&&layout.oneRow&&layout.rowNoOverflow&&!layout.headerOverflow,JSON.stringify({engine,name,width,layout}));
+if(!canonicalLinks)canonicalLinks=layout.links;else assert.deepEqual(layout.links,canonicalLinks,'shared navigation drift');
+if(width<=900){assert(await page.locator('.header-text').isVisible());await page.locator('#burger').click();}
+await page.locator('.nav-drop-btn').click();assert(await page.locator('#resources-menu').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('.nav-drop-btn').getAttribute('aria-expanded'),'false');
+if(width<=900){await page.keyboard.press('Escape');assert.equal(await page.locator('#burger').getAttribute('aria-expanded'),'false');}
+if(name==='home'){await page.locator('.hero-quote .r25-quote span').waitFor();assert((await page.locator('.hero-quote .r25-quote span').innerText()).includes(data.quotes[0].text));}
+if(name==='pricing'){await page.locator('.req-pill[data-r25ir-type]').first().click();assert(await page.locator('#r25ir-overlay').isVisible());await page.locator('#r25ir-submit').click();assert((await page.locator('#r25ir-msg').innerText()).includes('first name'));await page.locator('#r25ir-first').fill('Stage');await page.locator('#r25ir-last').fill('Test');await page.locator('#r25ir-email').fill('stage@example.invalid');await page.locator('#r25ir-submit').click();await page.waitForFunction(()=>document.querySelector('#r25ir-submit').textContent==='Sent');assert.equal(submitted.firstName,'Stage');assert.equal(submitted.inspectionType,'PCI');await page.keyboard.press('Escape');assert(!(await page.locator('#r25ir-overlay').isVisible()));}
+if(name==='library'){const download=page.locator('a.md-download');assert(await download.isVisible());assert.equal(await download.getAttribute('download'),'realty25az-find-a-tenant.md');const response=await page.request.get(origin+'/library/find-a-tenant.md');assert.equal(response.status(),200);}
+assert.equal(externalWrites,0);assert.deepEqual(errors,[]);
+if(width===375||width===1280)await page.screenshot({path:path.join(evidence,engine+'-'+name+'-'+width+'.png')});
+cases.push({engine,name,width,pass:true});await context.close();}
+for(const [name,route] of pages){const c=await browser.newContext({viewport:{width:320,height:900},javaScriptEnabled:false});const p=await c.newPage();await p.goto(origin+route);assert(await p.locator('#nav').isVisible());assert(await p.locator('#resources-menu').isVisible());assert(await p.locator('#r25-tape a').isVisible());cases.push({engine,name,width:320,nojs:true,pass:true});await c.close();}
+}finally{await browser.close()}}}finally{server.close()}
+fs.writeFileSync(path.join(evidence,'report.json'),JSON.stringify(cases,null,2));console.log('PASS: '+cases.length+' staged main-site browser cases. No production writes.');
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});
