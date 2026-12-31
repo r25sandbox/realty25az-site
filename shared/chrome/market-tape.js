@@ -61,18 +61,16 @@
         areaWrap.appendChild(sep);
       }
       var lean=LEAN[area.lean];
-      var item=el('span','r25-tape-area');
+      var item=el('span','r25-tape-area'+(i===0?' r25-scottsdale':i===3?' r25-phoenix':''));
       var dot=el('span','r25-mood '+lean.cls);
       dot.setAttribute('aria-hidden','true');
       item.appendChild(dot);
       var name=el('span','r25-area-name');
-      if(area.prefix){
-        var pre=el('span','r25-npre',area.prefix);
-        name.appendChild(pre);
-        name.appendChild(document.createTextNode(area.name||area.label));
-      }else{
-        name.textContent=area.name||area.label||'';
-      }
+      var full=(area.prefix||'')+(area.name||area.label);
+      name.appendChild(el('span','r25-area-full',full));
+      if(i===3) name.appendChild(el('span','r25-area-compact','N. Phx/TSMC'));
+      if(i===0) name.appendChild(el('span','r25-area-compact','N. Scott.'));
+      name.title=area.label;
       item.appendChild(name);
       var mark=el('em','r25-lean '+lean.cls,lean.letter);
       mark.setAttribute('role','img');
@@ -89,6 +87,19 @@
     link.appendChild(el('span','r25-tape-date',data.week_label||''));
     tapeSlot.textContent='';
     tapeSlot.appendChild(link);
+    fitAreaRow(areaWrap);
+    if(typeof ResizeObserver==='function') new ResizeObserver(function(){fitAreaRow(areaWrap);}).observe(areaWrap);
+    if(document.fonts){document.fonts.ready.then(function(){fitAreaRow(areaWrap);});document.fonts.addEventListener('loadingdone',function(){fitAreaRow(areaWrap);});}
+  }
+
+  function fitAreaRow(row){
+    row.removeAttribute('data-r25-compact');
+    row.removeAttribute('data-r25-tight');
+    // Avoid abbreviation on desktop. On mobile preserve four complete mood markers.
+    if(!matchMedia('(max-width:900px)').matches) return;
+    function exceeds(){return row.scrollWidth>row.clientWidth;}
+    if(exceeds()) row.setAttribute('data-r25-compact','');
+    if(exceeds()) row.setAttribute('data-r25-tight','');
   }
 
   function valid(d){
