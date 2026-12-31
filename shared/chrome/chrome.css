@@ -165,3 +165,17 @@
 [data-r25-chrome]:not([data-r25-ready]) .burger,[data-r25-chrome]:not([data-r25-ready]) .nav-drop-btn{display:none}
 [data-r25-chrome] .r25-tape-arrow.flat{color:#CFCFCF}
 @media(max-width:359px){[data-r25-chrome] .r25-tape-areas{flex-wrap:wrap;row-gap:6px}}
+
+/* Responsive gate: preserve readable text instead of clipping the four leans. */
+@media(max-width:420px){
+  [data-r25-chrome] .r25-tape-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;white-space:normal}
+  [data-r25-chrome] .r25-tape-area{min-width:0;white-space:normal;flex-wrap:nowrap}
+  [data-r25-chrome] .r25-area-name{white-space:normal;min-width:0;overflow-wrap:anywhere}
+}
+/* No-JS fallback: place expanded menu on its own row, never beside the brand. */
+[data-r25-chrome]:not([data-r25-ready]) .header-inner{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+[data-r25-chrome]:not([data-r25-ready]) .brand{order:1}
+[data-r25-chrome]:not([data-r25-ready]) .header-tools{order:2}
+[data-r25-chrome]:not([data-r25-ready]) .nav{order:3;flex:1 1 100%;width:100%;min-width:0;position:static}
+[data-r25-chrome]:not([data-r25-ready]) .nav-drop-panel{min-width:0;max-width:100%}
+[data-r25-chrome]:not([data-r25-ready]) .nav-drop-panel a{white-space:normal}
