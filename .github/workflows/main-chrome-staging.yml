@@ -1,0 +1,30 @@
+name: Main website shared chrome staging
+on:
+  pull_request:
+    paths:
+      - 'shared/chrome/**'
+      - '.github/workflows/main-chrome-staging.yml'
+permissions:
+  contents: read
+jobs:
+  staged-main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1 postcss@8.5.6
+      - run: node shared/chrome/integrate-main.mjs
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node shared/chrome/qa-main.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: main-chrome-staging-preview
+          path: |
+            stage-root/
+            stage-evidence/
+          retention-days: 7
