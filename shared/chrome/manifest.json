@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0-preview",
+  "state": "draft-not-approved",
+  "canonical_origin": "https://www.realty25az.com",
+  "files": [
+    "header.html",
+    "footer.html",
+    "chrome.css",
+    "navigation.js",
+    "market-tape.js"
+  ],
+  "data_endpoint": "https://www.realty25az.com/assets/data/market-tape.json",
+  "constraints": [
+    "no production release until approval and parity tests",
+    "no private data",
+    "home quote not included",
+    "assets copied or pinned by adopter after validation"
+  ],
+  "baseline_commit": "2002cf8741dd2ecc7b6fe712c2300a3aab4c272b"
+}
