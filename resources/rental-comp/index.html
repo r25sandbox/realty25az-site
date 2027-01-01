@@ -24,6 +24,12 @@
 <link rel="stylesheet" href="../../assets/css/site-body.css">
 <link rel="stylesheet" href="/shared/chrome/chrome.css">
 
+<style>
+/* Keep the access form compact; restore map workspace height only after unlock. */
+.tool-shell .tool-frame{display:block;min-height:0;height:520px}
+.tool-shell .tool-frame.tool-frame-unlocked{height:max(85vh,600px)}
+.tool-shell{padding-bottom:32px}
+</style>
 </head>
 <body>
 <div data-r25-chrome="0.1.1-preview" data-r25-region="header">
@@ -78,9 +84,42 @@
 <p class="note" style="margin-top:16px">Unused properties expire at end of window. Payment: Zelle, Bitcoin, CashApp.</p>
 </div></section>
 <section class="band tool-shell" style="padding-top:16px"><div class="wrap">
-<iframe class="tool-frame" src="app.html" title="RentalComp rent comps tool" loading="lazy" allowfullscreen style="min-height:85vh"></iframe>
+<iframe class="tool-frame" src="app.html" title="RentalComp rent comps tool" loading="lazy" allowfullscreen></iframe>
 </div></section>
 </main>
+<script>
+(function(){
+  const frame=document.querySelector('.tool-shell .tool-frame');
+  if(!frame)return;
+  let observer, resizeObserver;
+  function onLoad(){
+    observer?.disconnect();
+    resizeObserver?.disconnect();
+    let gate, card;
+    try{
+      gate=frame.contentDocument?.getElementById('gate');
+      card=gate?.querySelector('.gate-card');
+    }catch(_){return;}
+    if(!gate||!card)return;
+    function fit(){
+      const unlocked=frame.contentWindow.getComputedStyle(gate).display==='none';
+      frame.classList.toggle('tool-frame-unlocked',unlocked);
+      if(unlocked){frame.style.removeProperty('height');return;}
+      frame.style.height=Math.ceil(card.getBoundingClientRect().height+48)+'px';
+    }
+    observer=new MutationObserver(fit);
+    observer.observe(gate,{attributes:true,attributeFilter:['style','class','hidden']});
+    if(typeof ResizeObserver==='function'){
+      resizeObserver=new ResizeObserver(fit);
+      resizeObserver.observe(card);
+    }
+    fit();
+  }
+  frame.addEventListener('load',onLoad);
+  // The iframe may have loaded before the listener is registered.
+  if(frame.contentDocument?.readyState==='complete')onLoad();
+})();
+</script>
 <div data-r25-chrome="0.1.1-preview" data-r25-region="footer">
 <footer class="site-footer">
 <div class="wrap footer-inner">
