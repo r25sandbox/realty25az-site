@@ -19,12 +19,22 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1 postcss@8.5.6 leaflet@1.9.4
       - run: node shared/chrome/integrate-main.mjs
+      - run: node shared/chrome/release-main.mjs
       - run: npx playwright install --with-deps chromium webkit
       - run: node shared/chrome/qa-main.cjs
+      - run: R25_QA_TARGET=release node shared/chrome/qa-main.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: main-chrome-staging-preview
           path: |
             stage-root/
             stage-evidence/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: main-chrome-unpublished-release-overlay
+          path: |
+            release-overlay/
+            release-manifest.json
+            release-evidence/
           retention-days: 7
