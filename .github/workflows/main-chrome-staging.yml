@@ -1,0 +1,34 @@
+name: Main website shared chrome gate
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - 'assets/**'
+      - 'sitemap.xml'
+      - 'shared/chrome/**'
+      - '.github/workflows/main-chrome-staging.yml'
+permissions:
+  contents: read
+jobs:
+  static-main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      R25_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1 leaflet@1.9.4
+      - run: node shared/chrome/verify-cutover.mjs
+      - run: npx playwright install --with-deps chromium webkit
+      - run: R25_QA_TARGET=release node shared/chrome/qa-main.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: main-chrome-committed-source-evidence
+          path: release-evidence/
+          retention-days: 7

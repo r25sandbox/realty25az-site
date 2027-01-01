@@ -1,0 +1,46 @@
+name: Shared chrome preview gate
+on:
+  pull_request:
+    paths:
+      - 'shared/chrome/**'
+      - '.github/workflows/shared-chrome-preview.yml'
+permissions:
+  contents: read
+jobs:
+  browser-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node shared/chrome/validate.mjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node shared/chrome/qa-browser.cjs
+  public-tape-cors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public data read contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 25 -D headers.txt -o tape.json -H 'Origin: https://signal.realty25az.com' 'https://www.realty25az.com/assets/data/market-tape.json'
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          h = {}
+          for line in Path('headers.txt').read_text().splitlines():
+              if ':' in line:
+                  key, value = line.split(':', 1)
+                  h[key.lower()] = value.strip()
+          assert h.get('access-control-allow-origin') in ('*','https://signal.realty25az.com'), 'CORS not authorized for Housing Signal'
+          assert 'application/json' in h.get('content-type',''), 'Unexpected media type'
+          data = json.loads(Path('tape.json').read_text())
+          assert len(data.get('areas',[])) == 4, 'Incomplete tape'
+          print('PASS: public JSON and Housing Signal CORS response header. Browser runtime CSP and font access remain separate pilot gates.')
+          PY
