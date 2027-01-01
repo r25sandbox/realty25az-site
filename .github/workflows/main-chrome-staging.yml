@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1 postcss@8.5.6
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1 postcss@8.5.6 leaflet@1.9.4
       - run: node shared/chrome/integrate-main.mjs
       - run: npx playwright install --with-deps chromium webkit
       - run: node shared/chrome/qa-main.cjs
