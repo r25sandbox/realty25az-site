@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import postcss from 'postcss';
+import {execFileSync} from 'node:child_process';
 const root=process.cwd(), out=path.join(root,'stage-root'), shared=path.join(root,'shared/chrome');
 const read=p=>fs.readFileSync(p,'utf8'), sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const header=read(path.join(shared,'header.html')),footer=read(path.join(shared,'footer.html'));
@@ -39,7 +40,7 @@ fs.writeFileSync(path.join(out,'assets/js/markdown-download.js'),'(function(){\n
 const modalPath=path.join(out,'assets/js/pricing-modal.js'), originalModal=read(modalPath);
 const modal=originalModal.replace('var ENDPOINT="https://rentalcomp-proxy.alik-levin.workers.dev/inspection-request";','var ENDPOINT="/__r25_staging__/inspection-request";');
 assert.notEqual(modal,originalModal);fs.writeFileSync(modalPath,modal);
-const manifest={stage_only:true,passthrough:passthrough.map(p=>({path:p,sha256:sha(read(path.join(root,p)))})),canonical_commit:'e1ac683edb89fc053877a4125d1ccc859049338e',chrome_files:{},pages:[]};
+const manifest={stage_only:true,passthrough:passthrough.map(p=>({path:p,sha256:sha(read(path.join(root,p)))})),canonical_commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),chrome_version:JSON.parse(read(path.join(shared,'manifest.json'))).version,chrome_files:{},pages:[]};
 for(const f of ['header.html','footer.html','chrome.css','navigation.js','market-tape.js'])manifest.chrome_files[f]=sha(read(path.join(shared,f)));
 for(const rel of pages.filter(p=>p!==redirect)){
  const src=read(path.join(root,rel));
