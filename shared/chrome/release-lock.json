@@ -1,0 +1,269 @@
+{
+  "kind": "unpublished-static-overlay",
+  "source_commit": "e486cbafad585c7b09bf972c53835707d5c72f1f",
+  "chrome_version": "0.1.1-preview",
+  "package_hashes": {
+    "header.html": "0409dea8c1db2d7f657bf3218bf3aa0cd620c760d833cdafec111e71c5446d50",
+    "footer.html": "0d56773b04bbd2939bac0fb171781dfd1bef3f10cbb32caea4c48bec9bc2cef8",
+    "chrome.css": "4afd00ebf9ccd905827325340de3f5b590b74bbb7789f25ffed3481b18aaae58",
+    "navigation.js": "d0dcb46851fbf81ab28fbf41f00b1e400fdf7e4d2231eb87001c4b801e4fa25d",
+    "market-tape.js": "862e8a92e5aca4b95092e3076d63caf1d515f427b247d49c777a1703465e9590"
+  },
+  "changed_files": [
+    {
+      "path": "index.html",
+      "before_sha256": "30dcb9dbf7b89b7e5c48c21d080f8484e8b90b6fc33b21f7dcb1b8a539a5a13c",
+      "after_sha256": "5b8113c0c436f38e90367236e4cce0a61d5aa060747d383123c84fe4371f90af"
+    },
+    {
+      "path": "pricing/index.html",
+      "before_sha256": "46fbeaf57c5cfc8440d3679b45cbb33b1e44685aec013656e2370d6150ebec0c",
+      "after_sha256": "42dc7485509f9283bbb129fb00adcb2b11ee5c516d4bc5baefd3d525aa2d796a"
+    },
+    {
+      "path": "faq/index.html",
+      "before_sha256": "b7ce7b0690adde02a405013c760083b7902119ede6483d774a798fc106c783cf",
+      "after_sha256": "1bc180cd41202bf0d3c984d53d73bedf0791cb7c65ea5b956fc156f4e8e2b4f5"
+    },
+    {
+      "path": "reviews/index.html",
+      "before_sha256": "abd273daee784c5d00b1fec40e256c135cd2e87284846a853a85931e2294f9e1",
+      "after_sha256": "9aa6ea1235ed795319e6ee46bf82f3ed8430f54d0c2470800ec4f4241e374d48"
+    },
+    {
+      "path": "about/index.html",
+      "before_sha256": "8b6e3f46d9a64351a9e7cbe7b9d2baf4bdf827e7e9025ea41c5605e33d536583",
+      "after_sha256": "373861008f84da474372e9d63b7c204df99cc6a270808aef8676b1c9d54cb0a5"
+    },
+    {
+      "path": "service-area/index.html",
+      "before_sha256": "17e2211604485998614488105728625c1d05f52e680c423daec716a839d68693",
+      "after_sha256": "c52bccfb1db99a1f99faa0e9d8f10566d5ffac38b596e15be4059b474bb13011"
+    },
+    {
+      "path": "agents/index.html",
+      "before_sha256": "b2d46b80b6c7224bf36120a261384c60174974e803957956ff093a41c93493bd",
+      "after_sha256": "35e43e661df09f36c774558fc8dbfb2292ef7252ab1b7a4e696bba9a194608fc"
+    },
+    {
+      "path": "resources/cash-flow-calculator/index.html",
+      "before_sha256": "5dd0a5ebef165c41a735e1d4b5c80898e65651c6eed77ad62527639f890a79b5",
+      "after_sha256": "794a9520cab961e407f1d6739c39bbeabc901dbdaf96c1f0abad81abf2d853e7"
+    },
+    {
+      "path": "resources/equity-calculator/index.html",
+      "before_sha256": "161573b18138d75ff91a827c00700bcf8f139c76b9fc3f15833a37921448f584",
+      "after_sha256": "b5b4cc724949d586801815df46b28e2190aab082376fb3a33a9a45b01cc84ef4"
+    },
+    {
+      "path": "resources/rental-comp/index.html",
+      "before_sha256": "a19e5fac8068046fc3fb3e4d8670ba6e7977945fb55343c79e2daa1a7f5ecc1b",
+      "after_sha256": "05ed62f2d58949cb3dddbb816b6942dc1e706b068f0489f72cdc04f2652f1473"
+    },
+    {
+      "path": "resources/ai-assessment/index.html",
+      "before_sha256": "1c3831b8f77b3775d8783c749e2a541921ac286729494a1e2edc16a8b145c894",
+      "after_sha256": "1b7e4f80b7e351057101ccf2e9a8874434ab0d9ef4119baa00940ddcaae8e509"
+    },
+    {
+      "path": "library/index.html",
+      "before_sha256": "329a432765ff9b1a193fa7b62beab42957667f5f8bd2565a246c690f3b711e95",
+      "after_sha256": "d51ec1af8af362299d95c04fe191af51dd1ef3dfa104205b3fa3968ec613ed7c"
+    },
+    {
+      "path": "library/find-a-tenant/index.html",
+      "before_sha256": "d9f64f21d0cee399a3a0111714331f066ffa82d6ece0f75d0bab1a265d625683",
+      "after_sha256": "4bd262270cdbc139853317c7d08204b8d54e833fafc3cb3038689514063ac710"
+    },
+    {
+      "path": "library/self-managing/index.html",
+      "before_sha256": "f1f00c262ce6f403325231e4cdc6a97ba9844c2a1f4566ccd1c1144b87827cd4",
+      "after_sha256": "dad919821bffcc3437ade498336f4e330fe96e066e4d0c1ea348f59d7d21a176"
+    },
+    {
+      "path": "library/questions-to-ask/index.html",
+      "before_sha256": "a58915a37f5685e6ba50b3819c623709393304b44b109026808c5cbada7faebf",
+      "after_sha256": "3b05c7c6871a1908e8162b709ec9c9c9c00f518f6bcf80337c44a0c43b7233be"
+    },
+    {
+      "path": "library/five-filters/index.html",
+      "before_sha256": "c95a151454107227d452c31625f05ad398191e5342438085c9b05bb8752645db",
+      "after_sha256": "6264754cd3292be606b27a9a0e7e3657111e657735c478868ecc5936dcc3fa98"
+    },
+    {
+      "path": "library/prospecting-lead-generation/index.html",
+      "before_sha256": "13fbf7b514c70cf003e7ed80789c96e16d1e144d6a93516af886c50c41f14415",
+      "after_sha256": "5fe1184d2b2ff0028e4824a596451e0173223b8a2b84a2acac3f5ce46e41c6b8"
+    },
+    {
+      "path": "library/web-presence/index.html",
+      "before_sha256": "06f67bc51ca2e8d7f2341fe3c756ed7a3f79a9dec5e533b67183bbef763d4457",
+      "after_sha256": "7280cb5a4fd041ea2e2759bb71d7d92b465b8ffb39231b15f1863492c570568c"
+    },
+    {
+      "path": "library/marketing-relationship-management/index.html",
+      "before_sha256": "b654835dade452ed017158dc9777af22a96809bce5eeced5a84ac56ebded55e7",
+      "after_sha256": "3a117a69a622b9aafa72177e35b36d2cc00b59c0745b0da1c3fed2b4e53f3b15"
+    },
+    {
+      "path": "library/seller-representation/index.html",
+      "before_sha256": "3752c0c5782a04a977fc22fae0331efaad326034a11ae1b1dd3a0de639c28110",
+      "after_sha256": "5a2fbba881ede5c34905bf12e582431b778c65903551142db08a47b89de1d085"
+    },
+    {
+      "path": "library/buyer-representation/index.html",
+      "before_sha256": "e8ab3d6a63f5b85922ac9a5b8b41d3993f77ab22f968594496fd27ac65236823",
+      "after_sha256": "5005ed60218ea888093d4fe4d5f816a532ef9a6fd82795e4f3fd21aa0d4c2451"
+    },
+    {
+      "path": "library/client-communication-operating-style/index.html",
+      "before_sha256": "0354a67e8761123a274fda25bb0486f6c543f4f64c10ef9e305359a2f8b87165",
+      "after_sha256": "da5b65a334a161364b71ca7785b95168da9628f1857dfd3f84a1d1b2c307118e"
+    },
+    {
+      "path": "library/communication-inbox/index.html",
+      "before_sha256": "996d96faa5d066ab00338d4a009c60ce89943f4871db011990a2af36499e3ae5",
+      "after_sha256": "e4708a20e0d868742f85b098b172d6db023270f41c8d0a0ed6ce9d51ffb23940"
+    },
+    {
+      "path": "library/transaction-management-closing/index.html",
+      "before_sha256": "a6996ed0c94d3f3f618a1b8bbe841e424e98edaca3fc52ab6f621901664163ae",
+      "after_sha256": "0c5221edc0cfde872412a50fc081082604e5ec33fb46ad6fdcc91ed5284b203a"
+    },
+    {
+      "path": "library/compliance-guardrails/index.html",
+      "before_sha256": "234aa9c2eb0e4f08c696183ccefbabe27a3349addd7a0719224da10e06375208",
+      "after_sha256": "9d7e101d7c65ff36fddbdf82e4e06d159081e82f8e305ce32cb7c062777d2d5a"
+    },
+    {
+      "path": "library/vendor-quote-decisions/index.html",
+      "before_sha256": "729cc08e03a5998ba36f2085c6dbf4312ab6d303034626c77b4ac6cc4158ec53",
+      "after_sha256": "e370576b95d30e12d31e99cca041532bb49a8e0f57856cac307b11e94de58f59"
+    },
+    {
+      "path": "library/property-management/index.html",
+      "before_sha256": "cffa93fa72cfb6b552c86f7ce564e5f699c566ecc8803f87d05884879372d259",
+      "after_sha256": "4fe4e51ebe7036de52cc3a5b45bba25ad68952228135a576d000260f90cd9c22"
+    },
+    {
+      "path": "library/billing-and-cycle-close/index.html",
+      "before_sha256": "11ab08b632a797939bcb44629cafe362505dbac5cbc24ee21815fe169b924de5",
+      "after_sha256": "7be9528b193ae8de83c5b33654418b7aa15d40f2ab637648cab1cd69c0ce0ce9"
+    },
+    {
+      "path": "library/executive/index.html",
+      "before_sha256": "9f72c932816964b58e3542d42152aa20f329a326a9dae5c1fe5c88d5d62bc0cd",
+      "after_sha256": "384d9552eabc514574b18083dc9e6bd186fae1d2c9be5dac78730ac4a896f53f"
+    },
+    {
+      "path": "library/board-of-directors/index.html",
+      "before_sha256": "ddc4cfe26deee712226adbd2e359489c452350c5a8b8f842542b1fa94109fb52",
+      "after_sha256": "dec6f55f45fba4093b48719ddee966020393eac550328d898b4dc31f57ec6ca7"
+    },
+    {
+      "path": "library/automation-tool-choice/index.html",
+      "before_sha256": "fba64404fff00df7fea230526a0cacfdda3ba1913d58294bb553add024717561",
+      "after_sha256": "65292b1181e4af66349a727f28bd121c03718fc2394acadc8612bfdac024c5f4"
+    },
+    {
+      "path": "library/ai-capacity-cost-optimization/index.html",
+      "before_sha256": "2dedef290e55f2362ee9b879bd2f71deea523b3d1ee4ca0544e8d27c9c409cce",
+      "after_sha256": "8ac76381bb1f5f2a9c492fe335db6ee3ca07cee77a75e6e00fbc31b03fe4cbac"
+    },
+    {
+      "path": "library/sfr-target-niche-diagnostic/index.html",
+      "before_sha256": "63b56d300db70afd9e53d37286ec74e74c1284d6344d30a426ce8069a275f2af",
+      "after_sha256": "b55f30a1f4c089045ff4db67dff3a8c76a50ff589ba5fa96bca6bdd3bc99dfef"
+    },
+    {
+      "path": "privacy/index.html",
+      "before_sha256": "7e20de0a4d38aa8e1611907e739ab6dad99fee73bc20c420310db6e8512a499d",
+      "after_sha256": "72d9c087f6dd4215f6c18e6d72fdcfdbfc839bcd39c7b1cb98fae24d1f0b1725"
+    },
+    {
+      "path": "404.html",
+      "before_sha256": "3c4afe2d088413785001b531f7dae34058e7862de4aa5f1a4671556945aa5a2c",
+      "after_sha256": "ab000a773d79e6e02b9f09117b931c729595c79d36b684442758e97bec546c78"
+    },
+    {
+      "path": "assets/css/site-body.css",
+      "before_sha256": null,
+      "after_sha256": "ab20f5a071b946a79c75ec07917b93130a4fce9e22d22db2b542f8113dfd0e7f"
+    },
+    {
+      "path": "assets/js/home-quote.js",
+      "before_sha256": null,
+      "after_sha256": "a0f6259c1a6b8927993ddbfc238c02140696f3ff8a4fb502133b88a309f83902"
+    },
+    {
+      "path": "assets/js/markdown-download.js",
+      "before_sha256": null,
+      "after_sha256": "7322b82f841c04b156df6c70c765bb535764b472e5d0d242ac3d45d9e72c2d15"
+    }
+  ],
+  "unchanged_passthrough": [
+    {
+      "path": "resources/rental-comp/app.html",
+      "sha256": "e98f63f60a3968684652a3d815175e37ecb296582a0df089182139b37965fb97"
+    },
+    {
+      "path": "resources/housing-signal/index.html",
+      "sha256": "aa9ee76d724e55f3012258f662d5904a6d39db56d8d716fd1f2a38c09dc8a7a7"
+    }
+  ],
+  "other_html": [
+    {
+      "path": "guides/find-a-tenant/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "guides/five-filters/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "guides/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "guides/questions-to-ask/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "guides/self-managing/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "resources/housing-signal/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "resources/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "resources/rental-comp/app.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "tools/cash-flow-calculator/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "tools/equity-calculator/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "tools/index.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "tools/rental-comp/app.html",
+      "legacyChrome": false
+    },
+    {
+      "path": "tools/rental-comp/index.html",
+      "legacyChrome": false
+    }
+  ],
+  "rollback": "No deploy yet. After approval, merge only reviewed static overlay and package; revert the resulting merge PR with Alik approval if necessary."
+}
