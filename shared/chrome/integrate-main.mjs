@@ -6,10 +6,18 @@ import postcss from 'postcss';
 const root=process.cwd(), out=path.join(root,'stage-root'), shared=path.join(root,'shared/chrome');
 const read=p=>fs.readFileSync(p,'utf8'), sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const header=read(path.join(shared,'header.html')),footer=read(path.join(shared,'footer.html'));
-const pages=['index.html','pricing/index.html','library/find-a-tenant/index.html'];
+const sitemap=read(path.join(root,'sitemap.xml'));
+const routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
+assert(routes.length>0&&routes.every(u=>u.origin==='https://www.realty25az.com'&&u.pathname.endsWith('/')));
+const pages=routes.map(u=>u.pathname.slice(1)+'index.html');
+assert.equal(new Set(pages).size,pages.length,'duplicate sitemap route');
+const redirect='resources/housing-signal/index.html';
 // Build an isolated release candidate, never rewrite source pages or production workflow.
 assert(!fs.existsSync(out),'stage-root already exists; use a fresh checkout');
 fs.mkdirSync(out);fs.cpSync(path.join(root,'assets'),path.join(out,'assets'),{recursive:true});
+const passthrough=['resources/rental-comp/app.html',redirect];
+for(const rel of passthrough){const dest=path.join(out,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,rel),dest);}
+assert(read(path.join(root,redirect)).includes('url=https://signal.realty25az.com/'),'unexpected redirect target');
 fs.mkdirSync(path.join(out,'shared/chrome'),{recursive:true});
 const localCss=read(path.join(shared,'chrome.css')).replaceAll('https://www.realty25az.com/assets/fonts/','/assets/fonts/');
 fs.writeFileSync(path.join(out,'shared/chrome/chrome.css'),localCss);
@@ -31,9 +39,9 @@ fs.writeFileSync(path.join(out,'assets/js/markdown-download.js'),'(function(){\n
 const modalPath=path.join(out,'assets/js/pricing-modal.js'), originalModal=read(modalPath);
 const modal=originalModal.replace('var ENDPOINT="https://rentalcomp-proxy.alik-levin.workers.dev/inspection-request";','var ENDPOINT="/__r25_staging__/inspection-request";');
 assert.notEqual(modal,originalModal);fs.writeFileSync(modalPath,modal);
-const manifest={stage_only:true,canonical_commit:'e1ac683edb89fc053877a4125d1ccc859049338e',chrome_files:{},pages:[]};
+const manifest={stage_only:true,passthrough:passthrough.map(p=>({path:p,sha256:sha(read(path.join(root,p)))})),canonical_commit:'e1ac683edb89fc053877a4125d1ccc859049338e',chrome_files:{},pages:[]};
 for(const f of ['header.html','footer.html','chrome.css','navigation.js','market-tape.js'])manifest.chrome_files[f]=sha(read(path.join(shared,f)));
-for(const rel of pages){
+for(const rel of pages.filter(p=>p!==redirect)){
  const src=read(path.join(root,rel));
  const a=src.indexOf('<a class="skip"'), hEnd=src.indexOf('</header>',a)+9;
  const fStart=src.indexOf('<footer class="site-footer">',hEnd),fEnd=src.indexOf('</footer>',fStart)+9;
@@ -52,10 +60,11 @@ for(const rel of pages){
  result=result.replace(/<script src="[^"]*assets\/js\/site\.js" defer><\/script>/,'<script src="/shared/chrome/navigation.js" defer></script>\n<script src="/assets/js/markdown-download.js" defer></script>');
  assert(result.includes(body),'application markup changed: '+rel);assert(!result.includes('site-banner.js'));assert(!/src="[^"]*\/site\.js"/.test(result));
  const dest=path.join(out,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,result);
+ for(const m of body.matchAll(/href="([^"]+\.md)"/g)){const md=path.posix.normalize(path.posix.join(path.posix.dirname(rel),m[1]));assert(md.startsWith('library/')&&!md.includes('..'));fs.copyFileSync(path.join(root,md),path.join(out,md));}
  manifest.pages.push({path:rel,body_sha256:sha(body),old_header_sha256:sha(oldHeader),old_footer_sha256:sha(oldFooter),staged_sha256:sha(result)});
 }
-fs.copyFileSync(path.join(root,'library/find-a-tenant.md'),path.join(out,'library/find-a-tenant.md'));
+assert.equal(manifest.pages.length,pages.length-1);
 for(const f of ['assets/css/site.css','assets/js/site.js','assets/js/site-banner.js'])fs.unlinkSync(path.join(out,f));
 fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /\n');
 fs.writeFileSync(path.join(out,'staging-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
-console.log('PASS: three staged pages, page body byte preservation, shared chrome hashes, local-only pricing endpoint, app-only scripts, no production source rewrite.');
+console.log('PASS: '+manifest.pages.length+' staged pages and one unchanged redirect, page body byte preservation, shared chrome hashes, local-only pricing endpoint, app-only scripts, no production source rewrite.');
