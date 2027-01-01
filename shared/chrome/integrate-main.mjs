@@ -10,7 +10,7 @@ const header=read(path.join(shared,'header.html')),footer=read(path.join(shared,
 const sitemap=read(path.join(root,'sitemap.xml'));
 const routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
 assert(routes.length>0&&routes.every(u=>u.origin==='https://www.realty25az.com'&&u.pathname.endsWith('/')));
-const pages=routes.map(u=>u.pathname.slice(1)+'index.html');
+const pages=[...routes.map(u=>u.pathname.slice(1)+'index.html'),'404.html'];
 assert.equal(new Set(pages).size,pages.length,'duplicate sitemap route');
 const redirect='resources/housing-signal/index.html';
 // Build an isolated release candidate, never rewrite source pages or production workflow.
@@ -47,7 +47,9 @@ for(const rel of pages.filter(p=>p!==redirect)){
  const a=src.indexOf('<a class="skip"'), hEnd=src.indexOf('</header>',a)+9;
  const fStart=src.indexOf('<footer class="site-footer">',hEnd),fEnd=src.indexOf('</footer>',fStart)+9;
  assert(a>=0&&hEnd>a&&fStart>hEnd&&fEnd>fStart,'unexpected template structure: '+rel);
- const oldHeader=src.slice(a,hEnd),body=src.slice(hEnd,fStart),oldFooter=src.slice(fStart,fEnd);
+ const oldHeader=src.slice(a,hEnd),originalBody=src.slice(hEnd,fStart),oldFooter=src.slice(fStart,fEnd);
+ // GitHub Pages serves 404.html at the originally requested (possibly nested) URL.
+ const body=rel==='404.html'?originalBody.replace('href="index.html"','href="/index.html"').replace('href="pricing/"','href="/pricing/"'):originalBody;
  assert.equal((oldHeader.match(/id="r25-tape"/g)||[]).length,1);
  const route=new URL(rel.replace(/index\.html$/,''),'https://www.realty25az.com/');
  const current=oldHeader.match(/href="([^"]+)"\s+aria-current="page"/);
@@ -56,13 +58,14 @@ for(const rel of pages.filter(p=>p!==redirect)){
  const newFooter=footer.replace('https://www.realty25az.com/assets/img/EOH.jpg','/assets/img/EOH.jpg');
  let result=src.slice(0,a)+newHeader+body+newFooter+src.slice(fEnd);
  result=result.replace(/(<link rel="stylesheet" href="[^"]*)site\.css">/,'$1site-body.css">\n<link rel="stylesheet" href="/shared/chrome/chrome.css">');
+ if(rel==='404.html')result=result.replaceAll('href="assets/','href="/assets/');
  result=result.replace('</head>','<meta name="robots" content="noindex,nofollow">\n</head>');
  result=result.replace(/<script src="[^"]*assets\/js\/site-banner\.js" defer><\/script>/,'<script src="/shared/chrome/market-tape.js" defer></script>'+(rel==='index.html'?'\n<script src="/assets/js/home-quote.js" defer></script>':''));
  result=result.replace(/<script src="[^"]*assets\/js\/site\.js" defer><\/script>/,'<script src="/shared/chrome/navigation.js" defer></script>\n<script src="/assets/js/markdown-download.js" defer></script>');
  assert(result.includes(body),'application markup changed: '+rel);assert(!result.includes('site-banner.js'));assert(!/src="[^"]*\/site\.js"/.test(result));
  const dest=path.join(out,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,result);
  for(const m of body.matchAll(/href="([^"]+\.md)"/g)){const md=path.posix.normalize(path.posix.join(path.posix.dirname(rel),m[1]));assert(md.startsWith('library/')&&!md.includes('..'));fs.copyFileSync(path.join(root,md),path.join(out,md));}
- manifest.pages.push({path:rel,body_sha256:sha(body),old_header_sha256:sha(oldHeader),old_footer_sha256:sha(oldFooter),staged_sha256:sha(result)});
+ manifest.pages.push({path:rel,body_sha256:sha(originalBody),rendered_body_sha256:sha(body),old_header_sha256:sha(oldHeader),old_footer_sha256:sha(oldFooter),staged_sha256:sha(result)});
 }
 assert.equal(manifest.pages.length,pages.length-1);
 for(const f of ['assets/css/site.css','assets/js/site.js','assets/js/site-banner.js'])fs.unlinkSync(path.join(out,f));
