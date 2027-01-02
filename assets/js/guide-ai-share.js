@@ -77,7 +77,7 @@
   function clearSlot(){
     if(!slot) return;
     slot.replaceChildren();
-    slot.classList.remove('is-reserved');
+    slot.classList.remove('is-reserved', 'has-handoff');
     openBtn=null;
     copyBtn=null;
   }
@@ -87,7 +87,13 @@
     openBtn=makeOpenBtn();
     openBtn.addEventListener('click', onOpenClick);
     slot.appendChild(openBtn);
-    slot.classList.add('is-reserved');
+    var instruction=document.createElement('span');
+    instruction.className='guide-ai-instruction';
+    instruction.id='guide-ai-instruction';
+    instruction.textContent='Then type “Run” and send.';
+    slot.appendChild(instruction);
+    openBtn.setAttribute('aria-describedby', instruction.id);
+    slot.classList.add('is-reserved', 'has-handoff');
   }
 
   function showCopy(){
