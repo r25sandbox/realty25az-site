@@ -90,7 +90,7 @@
     var instruction=document.createElement('span');
     instruction.className='guide-ai-instruction';
     instruction.id='guide-ai-instruction';
-    instruction.textContent='Then type “Run” and send.';
+    instruction.textContent=slug==='find-a-tenant'?'Then type “Run”':'Then type “Run” and send.';
     slot.appendChild(instruction);
     openBtn.setAttribute('aria-describedby', instruction.id);
     slot.classList.add('is-reserved', 'has-handoff');
