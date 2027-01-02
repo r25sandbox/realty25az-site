@@ -60,6 +60,9 @@ button.btn:focus-visible{outline:2px solid #0E0E10;outline-offset:3px}
 .guide-share .guide-actions{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0 0 12px}
 .guide-ai-slot{min-height:0}
 .guide-ai-slot.is-reserved{min-height:44px}
+.guide-ai-slot.has-handoff{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .375rem;max-width:100%;min-width:0;border:1px solid #B8B8BE;padding:4px}
+.guide-ai-slot.has-handoff .guide-ai-btn{max-width:100%;padding-inline:8px;white-space:normal;overflow-wrap:anywhere;flex:none}
+.guide-ai-instruction{font-size:.875rem;line-height:1.4;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
 .guide-ai-btn,.guide-ai-copy{min-height:44px;min-width:44px;border-radius:0}
 .guide-ai-btn:disabled{opacity:.55;cursor:wait}
 .guide-share .guide-actions .md-download{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;border:0;background:transparent;color:var(--ink);font-size:.9rem;font-weight:600;text-decoration:underline;box-shadow:none}
