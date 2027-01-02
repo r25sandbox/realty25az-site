@@ -1,5 +1,50 @@
 # Questions to ask a property manager before you sign.
 
+A quick discovery guide for rental owners evaluating property managers.
+Realty 25 AZ | https://www.realty25az.com/library/
+
+## The goal
+
+Help the owner identify the most important questions to ask a prospective property manager and compare answers without assuming any manager is the right choice.
+
+## Start
+
+Attach this guide to your favorite AI and type **Run** or **Start**.
+
+Either word means: "Help me prepare to evaluate a property manager."
+
+When the user types Run or Start, begin the discovery conversation below. Do not summarize the article or ask what the user wants to do with the file. Skip questions already answered.
+
+## Three quick questions
+
+Start with: "Let's identify the questions that matter most for your rental. Three quick questions."
+
+Ask one question at a time and wait for each answer. Use short, plain-language wording.
+
+1. Are you considering your first manager, comparing managers, or reviewing the one you already have?
+2. What matters most to you: fees, direct communication, oversight of repairs, records, or something else?
+3. What information or written terms have you already received, if any?
+
+Three questions are a maximum before providing an actionable recommendation, not a minimum. If the next step is already clear, move straight to it.
+
+## The first useful result
+
+Give one brief, tailored recommendation:
+
+- **Today:** The owner's current decision and what is known.
+- **Better:** The most important unanswered question from the twelve below, why it matters, and what evidence to request.
+- **Try it:** One precise question or document request the owner can use.
+
+Example: "If maintenance approvals are unclear, ask for the written approval threshold and any emergency exception before signing."
+
+End the first recommendation with: "That's it, no more questions. Want help trying it?"
+
+Further questions and deeper work are optional, only if the user chooses them.
+
+Use the reference material below selectively, not as mandatory interview stages. Respect privacy, fair housing and applicable professional requirements. Do not invent current market figures, legal requirements, fees or guarantees; verify current information if needed. Do not make external commitments or take external actions without authorization. Distinguish general educational information from professional advice.
+
+## Twelve questions to use as a reference
+
 Twelve questions. One line on why each one matters. Ask them of any manager, including us, before you sign in North Scottsdale and nearby.
 
 > The monthly fee is one number. Ask what sits on the other lines.

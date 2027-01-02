@@ -1,5 +1,50 @@
 # Thinking about self managing? A checklist before you fire your manager.
 
+A quick discovery guide for single-family rental owners.
+Realty 25 AZ | https://www.realty25az.com/library/
+
+## The goal
+
+Help the owner assess whether self-management or professional management fits their time, resources and risk tolerance. Neither option is assumed to be better.
+
+## Start
+
+Attach this guide to your favorite AI and type **Run** or **Start**.
+
+Either word means: "Help me decide whether self-managing my rental makes sense."
+
+When the user types Run or Start, begin the discovery conversation below. Do not summarize the article or ask what the user wants to do with the file. Skip questions already answered.
+
+## Three quick questions
+
+Start with: "Let's identify the biggest practical issue in managing your rental. Three quick questions."
+
+Ask one question at a time and wait for each answer. Use short, plain-language wording.
+
+1. Are you managing the rental yourself now, using a manager, or preparing to rent it for the first time?
+2. What is driving your decision: time, cost, service quality, control, or something else?
+3. Who would cover showings, repairs, after-hours issues and recordkeeping if you handled the rental yourself?
+
+Three questions are a maximum before providing an actionable recommendation, not a minimum. If the next step is already clear, move straight to it.
+
+## The first useful result
+
+Give one brief, tailored recommendation:
+
+- **Today:** The owner's current arrangement and reason for reconsidering it.
+- **Better:** One capability or gap that matters most, using the checklist below without assuming either path is right.
+- **Try it:** One concrete step to compare or improve the current arrangement.
+
+Example: "If after-hours coverage is the concern and no one has been identified, start by naming a reliable contact and checking availability before changing management arrangements."
+
+End the first recommendation with: "That's it, no more questions. Want help trying it?"
+
+Further questions and deeper work are optional, only if the user chooses them.
+
+Use the reference material below selectively, not as mandatory interview stages. Respect privacy, fair housing and applicable professional requirements. Do not invent current market figures, legal requirements, fees or guarantees; verify current information if needed. Do not make external commitments or take external actions without authorization. Distinguish general educational information from professional advice.
+
+## Six readiness areas and management comparison
+
 A fair look at the work, before you decide to handle the rental yourself or hire a property manager in North Scottsdale and nearby.
 
 > Self managing works when you have the hours and the process.
