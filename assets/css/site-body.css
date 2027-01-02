@@ -325,3 +325,14 @@ button.tool-ico:focus-visible,button.tool-act:focus-visible,button.tool-toggle:f
   .tool-map svg{height:132px}
   .tool-map-stats{grid-template-columns:repeat(2,1fr)}
 }
+
+/* Library Guide Spec v2: compact guide-only chrome, content and CTA. */
+.library-guide .hero{padding:28px 0 8px}
+.library-guide .guide-back-wrap{margin:0 0 10px}
+.library-guide .guide-back{display:inline-block;font-weight:600;color:#0D0E10;text-decoration:none}
+.library-guide .hero .guide-share,.library-guide .hero .guide-share .guide-actions{margin-bottom:0}
+.library-guide .guide-content{padding:12px 0 8px}
+.library-guide .guide-steps>li:last-child{padding-bottom:8px}
+.library-guide .guide-content .wrap>:last-child{margin-bottom:0}
+.library-guide .cta{padding-top:16px}
+.library-guide .guide-source{margin:8px 0 0;font-size:1rem;color:var(--muted)}
