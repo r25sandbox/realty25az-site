@@ -5,7 +5,8 @@
   var slug=match[1];
   var mdName=slug+'.md';
   var txtName=slug+'.txt';
-  var mdUrl=new URL('../'+mdName, location.href).href;
+  var mdLink=document.querySelector('.guide-share a.md-download');
+  var mdUrl=mdLink?mdLink.href:new URL('../'+mdName, location.href).href;
 
   var mdFile=null;
   var txtFile=null;
