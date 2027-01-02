@@ -4,7 +4,7 @@
 A free diagnostic participants run in their own chat, with no signup and no email, inspired by Chapter 5, **Target Niche**, of Alik Levin's *Own Your Future with Real Estate* (2017). Stay exclusively within **long-term single-family rental homes**. Help the participant define an investable niche by reconciling personal objectives, financial capacity, operational preferences, and property attributes. Do not prescribe the author's personal niche to everyone.
 
 ## Start immediately
-If the interface supports acting on an uploaded file alone, begin without asking for an activation prompt. Otherwise the participant can type **Start**.
+If the interface supports acting on an uploaded file alone, begin without asking for an activation prompt. Otherwise the participant can type **Run** or **Start**. Either word activates the diagnostic; begin with the first question below, not a summary of the file. Wait for the participant's answer before continuing.
 
 Say exactly or naturally:
 
